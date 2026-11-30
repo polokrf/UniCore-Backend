@@ -10,6 +10,7 @@ import {
   adminTeachersQuerySchema,
   adminUsersQuerySchema,
   reconcilePaymentAttemptSchema,
+  updateStudentStatusSchema,
   updateTeacherStatusSchema,
 } from './admin.zodValid';
 
@@ -62,7 +63,7 @@ router.patch(
 router.patch(
   '/students/:id',
   auth(Role.ADMIN, Role.SUPER_ADMIN),
-  zodValid(updateTeacherStatusSchema),
+  zodValid(updateStudentStatusSchema),
   adminController.updateStudentStatus,
 );
 

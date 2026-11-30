@@ -19,7 +19,10 @@ const updateUserPhoto = async (buffer: Buffer, userId: string) => {
       cloudinary.uploader
         .upload_stream(
           {
-            resource_type: 'auto',
+            // The MIME filter in multer runs first; these Cloudinary-side
+            // constraints are defense in depth against a spoofed content type.
+            resource_type: 'image',
+            allowed_formats: ['jpg', 'jpeg', 'png', 'webp', 'gif'],
           },
           (error: any, result) => {
             if (error) {

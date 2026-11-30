@@ -593,6 +593,13 @@ interface QueryRecoveryOptions {
   source: PaymentAttemptResolution;
   bindPaymentId?: string | null;
   markExecuteAmbiguousOnFailure?: boolean;
+  /**
+   * Only callback-driven recovery sets this. A Query that explicitly reports
+   * the transaction as Failed/Cancelled is a definite gateway outcome, so the
+   * pending claim and single active attempt slot can be released safely. Any
+   * other inconclusive Query still leaves the payment PENDING.
+   */
+  releaseOnDefinitiveFailure?: boolean;
 }
 
 /**
@@ -610,6 +617,7 @@ const queryAndSettleBkashPayment = async ({
   source,
   bindPaymentId,
   markExecuteAmbiguousOnFailure = false,
+  releaseOnDefinitiveFailure = false,
 }: QueryRecoveryOptions): Promise<boolean> => {
   const rawPaymentId =
     paymentID ?? attempt?.bkashPaymentId ?? payment.bkashPaymentId;
@@ -656,7 +664,11 @@ const queryAndSettleBkashPayment = async ({
   }
 
   const settled = await settleBkashPayment(payment, queryOutcome.data, {
-    failureMode: 'leave_pending',
+    failureMode:
+      releaseOnDefinitiveFailure &&
+      hasDefinitiveTransactionFailure(queryOutcome.data)
+        ? 'mark_failed'
+        : 'leave_pending',
     attempt,
     source,
     bindPaymentId,
@@ -678,6 +690,21 @@ const hasExplicitGatewayFailure = (value: unknown): boolean => {
   ) {
     return true;
   }
+  return (
+    typeof value.transactionStatus === 'string' &&
+    ['Failed', 'Cancelled', 'Canceled'].includes(value.transactionStatus)
+  );
+};
+
+/**
+ * A Query response can describe the payment itself via `transactionStatus`.
+ * Only an explicit Failed/Cancelled value is a definite outcome; a non-`0000`
+ * status code on Query usually means the query call failed and must stay
+ * ambiguous. This is intentionally narrower than `hasExplicitGatewayFailure`,
+ * which also governs Execute/Create rejection.
+ */
+const hasDefinitiveTransactionFailure = (value: unknown): boolean => {
+  if (!isRecord(value)) return false;
   return (
     typeof value.transactionStatus === 'string' &&
     ['Failed', 'Cancelled', 'Canceled'].includes(value.transactionStatus)
@@ -1332,6 +1359,7 @@ const checkoutCallBack = async (
         attempt: currentAttempt,
         grantToken,
         source: PaymentAttemptResolution.QUERY,
+        releaseOnDefinitiveFailure: true,
       });
       return recovered ? redirect('success?status=success') : failureRedirect();
     }
@@ -1349,6 +1377,7 @@ const checkoutCallBack = async (
         grantToken,
         source: PaymentAttemptResolution.QUERY,
         markExecuteAmbiguousOnFailure: true,
+        releaseOnDefinitiveFailure: true,
       });
       return recovered ? redirect('success?status=success') : failureRedirect();
     }
@@ -1405,6 +1434,7 @@ const checkoutCallBack = async (
         grantToken,
         source: PaymentAttemptResolution.QUERY,
         markExecuteAmbiguousOnFailure: true,
+        releaseOnDefinitiveFailure: true,
       });
       return recovered ? redirect('success?status=success') : failureRedirect();
     }

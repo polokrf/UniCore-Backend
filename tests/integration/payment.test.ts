@@ -495,6 +495,53 @@ describe('bKash checkout, callback and reconciliation', () => {
     expect(attempt.status).toBe(PaymentAttemptStatus.ACTIVE);
   });
 
+  it('releases the active slot when a failed callback Query definitively cancels', async () => {
+    const setup = await setupAttempt();
+    mockGateway({
+      query: ok({
+        statusCode: '0000',
+        transactionStatus: 'Cancelled',
+        paymentID: setup.bkashPaymentId,
+        merchantInvoiceNumber: setup.invoice,
+        currency: 'BDT',
+        amount: '1000.00',
+      }),
+    });
+
+    const response = await callback({
+      paymentID: setup.bkashPaymentId,
+      status: 'cancel',
+      callbackToken: setup.callbackToken,
+      merchantInvoiceNumber: setup.invoice,
+    });
+    expect(response.status).toBe(302);
+    expect(response.headers.location).toContain('/student/cancel?status=cancel');
+
+    const payment = await prisma.payment.findUniqueOrThrow({
+      where: { id: setup.payment.id },
+    });
+    const attempt = await prisma.paymentAttempt.findUniqueOrThrow({
+      where: { id: setup.attempt.id },
+    });
+    expect(payment.status).toBe(PaymentStatus.FAILED);
+    expect(attempt.status).toBe(PaymentAttemptStatus.FAILED);
+    expect(attempt.activeEnrollmentId).toBeNull();
+
+    // The released claim lets the student start a fresh checkout instead of
+    // being permanently blocked by a cancelled gateway session.
+    mockGateway({
+      create: ok({
+        statusCode: '0000',
+        paymentID: uid('BK-RETRY'),
+      }),
+    });
+    const retry = await checkout(
+      makeAccessToken(setup.student.user),
+      setup.enrollment.id,
+    );
+    expect(retry.status).toBe(201);
+  });
+
   it('recovers an ambiguous Execute with Query and marks EXECUTE_AMBIGUOUS if Query also fails', async () => {
     const first = await setupAttempt();
     mockGateway({

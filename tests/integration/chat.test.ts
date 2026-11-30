@@ -52,7 +52,8 @@ vi.mock('../../src/lib/vectoreStore', () => ({
   closeVectorStore: vi.fn().mockResolvedValue(undefined),
 }));
 
-const historyKey = (sessionId: string) => `chat:session : ${sessionId}`;
+const historyKey = (userId: string, sessionId: string) =>
+  `chat:session:${userId}:${sessionId}`;
 
 const send = (token: string, payload: Record<string, unknown>) =>
   api()
@@ -130,7 +131,7 @@ describe('AI chat', () => {
 
     const history = JSON.parse(
       (await redisClient.get(
-        historyKey(response.body.data.sessionId as string),
+        historyKey(user.id, response.body.data.sessionId as string),
       )) as string,
     );
     expect(history).toEqual([
@@ -146,7 +147,7 @@ describe('AI chat', () => {
     expect(chatMocks.calls).toHaveLength(3);
     const secondHistory = JSON.parse(
       (await redisClient.get(
-        historyKey(response.body.data.sessionId as string),
+        historyKey(user.id, response.body.data.sessionId as string),
       )) as string,
     );
     expect(secondHistory).toHaveLength(4);
@@ -160,7 +161,7 @@ describe('AI chat', () => {
       role: index % 2 === 0 ? 'human' : 'ai',
       content: `message-${index}`,
     }));
-    await redisClient.set(historyKey(sessionId), JSON.stringify(seeded), {
+    await redisClient.set(historyKey(user.id, sessionId), JSON.stringify(seeded), {
       expiration: { type: 'EX', value: 60 },
     });
 
@@ -171,13 +172,46 @@ describe('AI chat', () => {
     expect(response.status).toBe(200);
 
     const history = JSON.parse(
-      (await redisClient.get(historyKey(sessionId))) as string,
+      (await redisClient.get(historyKey(user.id, sessionId))) as string,
     );
     expect(history).toHaveLength(10);
     expect(history.at(-1)).toEqual({
       role: 'ai',
       content: chatMocks.answer,
     });
+  });
+
+  it('scopes a session to the user who started it', async () => {
+    const { user } = await setup();
+    const other = await createUser({ role: Role.STUDENT });
+    const ownerToken = makeAccessToken(user);
+    const otherToken = makeAccessToken(other);
+
+    const first = await send(ownerToken, { message: 'my private question' });
+    expect(first.status).toBe(200);
+    const sessionId = first.body.data.sessionId as string;
+    expect(chatMocks.calls).toHaveLength(1);
+
+    chatMocks.calls = [];
+    const hijack = await send(otherToken, {
+      message: 'what did I ask?',
+      sessionId,
+    });
+    expect(hijack.status).toBe(200);
+    // The second user has no history under this session id, so the condense
+    // step is skipped and only the answer chain runs.
+    expect(chatMocks.calls).toHaveLength(1);
+
+    const ownerHistory = JSON.parse(
+      (await redisClient.get(historyKey(user.id, sessionId))) as string,
+    );
+    const otherHistory = JSON.parse(
+      (await redisClient.get(historyKey(other.id, sessionId))) as string,
+    );
+    expect(ownerHistory).toHaveLength(2);
+    expect(ownerHistory[0].content).toBe('my private question');
+    expect(otherHistory).toHaveLength(2);
+    expect(otherHistory[0].content).toBe('what did I ask?');
   });
 
   it('filters distant vector matches and inactive offerings', async () => {

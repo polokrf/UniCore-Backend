@@ -103,6 +103,25 @@ describe('auth, OTP and JWT flows', () => {
     expect(invalidOtp.status).toBe(400);
   });
 
+  it('normalizes email casing and whitespace across register, verify and login', async () => {
+    const rawEmail = `${uid('case')}@Example.TEST`;
+    const normalized = rawEmail.toLowerCase();
+
+    expect((await register(`  ${rawEmail}  `)).status).toBe(200);
+
+    const otp = await getOtp(normalized);
+    expect(otp).toMatch(/^\d{6}$/);
+
+    const verified = await verify(rawEmail.toUpperCase(), otp as string);
+    expect(verified.status).toBe(200);
+    expect(verified.body.data.user.email).toBe(normalized);
+
+    const login = await api()
+      .post('/api/auth/login')
+      .send({ email: ` ${rawEmail} `, password: 'Password123!' });
+    expect(login.status).toBe(200);
+  });
+
   it('rejects a wrong OTP and keeps the OTP usable until it is correct', async () => {
     const email = `${uid('otp')}@example.test`;
     await register(email);

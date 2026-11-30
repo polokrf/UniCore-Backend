@@ -4,6 +4,12 @@ export const updateTeacherStatusSchema = z.object({
   status: z.enum(['APPROVED', 'REJECTED']),
 });
 
+// Student applications have the same two admin decisions, but keep a separate
+// schema so the student route cannot silently break if teacher rules change.
+export const updateStudentStatusSchema = z.object({
+  status: z.enum(['APPROVED', 'REJECTED']),
+});
+
 export const reconcilePaymentAttemptSchema = z.object({
   attemptId: z.string().uuid('Valid attemptId is required'),
   paymentID: z.string('Valid paymentID is required').trim().min(1),

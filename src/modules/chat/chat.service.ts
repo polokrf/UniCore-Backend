@@ -25,7 +25,10 @@ const MIN_SIMILARITY_SCORE = 0.25;
 
 type TStoreMessage =  { role: 'human' | 'ai', content:string }
 
-const historyKey = (sessionId:string)=> `chat:session : ${sessionId}`
+// Session history is scoped to the authenticated user so a leaked or guessed
+// session id can never read or append to another user's conversation.
+const historyKey = (userId: string, sessionId: string) =>
+  `chat:session:${userId}:${sessionId}`
 
 const isStoreMessage = (value: unknown): value is TStoreMessage => {
   if (typeof value !== 'object' || value === null) return false;
@@ -36,8 +39,8 @@ const isStoreMessage = (value: unknown): value is TStoreMessage => {
   );
 }
 
-const getHistory = async(sessionId:string):Promise<TStoreMessage[]> =>{
-  const raw = await redisClient.get(historyKey(sessionId))
+const getHistory = async(userId:string, sessionId:string):Promise<TStoreMessage[]> =>{
+  const raw = await redisClient.get(historyKey(userId, sessionId))
   if (!raw) return []
 
   try {
@@ -50,8 +53,8 @@ const getHistory = async(sessionId:string):Promise<TStoreMessage[]> =>{
 }
 
 
-const saveHistory = async(sessionId: string,history:TStoreMessage[])=>{
-  await redisClient.set(historyKey(sessionId),JSON.stringify(history.slice(-MAX_HISTORY_MESSAGE)), {
+const saveHistory = async(userId: string, sessionId: string,history:TStoreMessage[])=>{
+  await redisClient.set(historyKey(userId, sessionId),JSON.stringify(history.slice(-MAX_HISTORY_MESSAGE)), {
     expiration:{type:"EX",value:HISTORY_TTL_SECONDS}
   })
   
@@ -223,9 +226,9 @@ const buildContext = (courses: TChatCourse[]) => {
     .join('\n\n');
 };
 
-const sendMessage = async(payload:ISendChatMessagePayload):Promise<IChatResponse> =>{
+const sendMessage = async(payload:ISendChatMessagePayload, userId: string):Promise<IChatResponse> =>{
  const sessionId = payload.sessionId ?? crypto.randomUUID();
- const history = await getHistory(sessionId)
+ const history = await getHistory(userId, sessionId)
  const historyMessages = toLangChainMessages(history)
 
  try {
@@ -244,7 +247,7 @@ const sendMessage = async(payload:ISendChatMessagePayload):Promise<IChatResponse
     question: payload.message
   })
 
-  await saveHistory(sessionId, [
+  await saveHistory(userId, sessionId, [
     ...history,
     { role : 'human', content: payload.message},
     {role: 'ai', content: answer},
