@@ -2,11 +2,7 @@ import z from 'zod';
 
 export const createSemester = z
   .object({
-    name: z
-      .string('Please provide a valid semester name')
-      .trim()
-      .min(1, 'Semester name is required')
-      .max(50, 'Semester name must be at most 50 characters'),
+    term: z.enum(['SPRING', 'SUMMER', 'FALL']),
 
     year: z
       .number('Please provide a valid year')
@@ -17,6 +13,13 @@ export const createSemester = z
     startDate: z.coerce.date('Please provide a valid start date'),
 
     endDate: z.coerce.date('Please provide a valid end date'),
+
+    // Enrollment is closed by default. Without these flags there was no API
+    // path that could ever set enrollmentOpen=true, so students could not
+    // enroll in a semester created through the API.
+    enrollmentOpen: z.boolean('enrollmentOpen must be a boolean').optional(),
+
+    isCurrent: z.boolean('isCurrent must be a boolean').optional(),
   })
   .superRefine((data, ctx) => {
     const startYear = data.startDate.getFullYear();
@@ -49,12 +52,7 @@ export const createSemester = z
 
 export const updateSemester = z
   .object({
-    name: z
-      .string('Please provide a valid semester name')
-      .trim()
-      .min(1, 'Semester name is required')
-      .max(50, 'Semester name must be at most 50 characters')
-      .optional(),
+    term: z.enum(['SPRING', 'SUMMER', 'FALL']).optional(),
 
     year: z
       .number('Please provide a valid year')
@@ -68,6 +66,8 @@ export const updateSemester = z
     endDate: z.coerce.date('Please provide a valid end date').optional(),
 
     isActive: z.boolean('isActive must be a boolean').optional(),
+
+    enrollmentOpen: z.boolean('enrollmentOpen must be a boolean').optional(),
   })
   .superRefine((data, ctx) => {
     

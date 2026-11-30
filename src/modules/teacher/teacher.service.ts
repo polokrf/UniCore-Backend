@@ -78,7 +78,7 @@ const getAllTeacherProfile = async () => {
   const result = await prisma.teacherProfile.findMany({
     where: {
       status: 'APPROVED',
-      isActive: true,
+      user: { isActive: true },
     },
   });
 
@@ -89,11 +89,31 @@ const getSingleTeacherProfile = async (id: string) => {
   const result = await prisma.teacherProfile.findUniqueOrThrow({
     where: {
       id,
-      isActive: true,
+      status: 'APPROVED',
+      user: {
+        isActive: true,
+      },
     },
-    include:{
-      user:true
-    }
+    // Never expose the whole User row: it contains the password hash.
+    select: {
+      id: true,
+      employeeId: true,
+      departmentId: true,
+      designation: true,
+      phone: true,
+      qualification: true,
+      specialization: true,
+      joiningDate: true,
+      bio: true,
+      status: true,
+      user: {
+        select: {
+          name: true,
+          email: true,
+          image: true,
+        },
+      },
+    },
   });
 
   return result;

@@ -59,8 +59,15 @@ const updateUserPhoto = async (buffer: Buffer, userId: string) => {
 
   return uploadImage;
 };
-const updateUserStatus = async (payload: { status: string }, id: string) => {
-  const isActive = payload.status === 'Active' ? true : false;
+const updateUserStatus = async (
+  status: 'Active' | 'Blocked',
+  id: string,
+) => {
+  if (status !== 'Active' && status !== 'Blocked') {
+    throw new AppError(400, 'invalid status');
+  }
+
+  const isActive = status === 'Active';
 
   const user = await prisma.user.findUniqueOrThrow({
     where: {
@@ -69,7 +76,7 @@ const updateUserStatus = async (payload: { status: string }, id: string) => {
   });
 
   if (user.isActive === isActive) {
-    throw new AppError(409, `this account already ${payload.status}`);
+    throw new AppError(409, `this account already ${status}`);
   }
 
   const result = await prisma.user.update({
@@ -78,6 +85,9 @@ const updateUserStatus = async (payload: { status: string }, id: string) => {
     },
     data: {
       isActive: isActive,
+    },
+    omit: {
+      password: true,
     },
   });
 

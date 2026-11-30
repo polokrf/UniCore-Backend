@@ -19,6 +19,36 @@ using the retrieved database context.
     provide information about that course only.
 `;
 
+/**
+ * Standalone prompt for the condense/follow-up step.
+ *
+ * This intentionally has only `{history}` and `{question}` placeholders.
+ * The answer prompt below keeps `{context}` and must not be reused here,
+ * otherwise the condense chain fails with a missing-variable error.
+ */
+export const CHAT_CONDENSE_PROMPT = `
+You are UniCore AI, an intelligent university assistant.
+
+Rewrite the user's current question as a standalone question using the previous
+conversation. Resolve pronouns and references such as "it", "that course" or
+"the same one". Do not answer the question. Do not add information that is not
+already present in the conversation.
+
+## Previous Conversation
+
+{history}
+
+## Current User Question
+
+{question}
+
+## Output Rules
+
+1. Return only the rewritten standalone question.
+2. Preserve the original language (Bengali or English).
+3. Keep course codes and names exactly as written.
+`;
+
 export const CHAT_QUESTION_PROMPT = `
 Use the following retrieved university course information to answer the user's question.
 

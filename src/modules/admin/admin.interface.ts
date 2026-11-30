@@ -1,5 +1,5 @@
 
-import { EnrollmentStatus, Grade, Role, StudentStatus, TeacherStatus } from "../../../generated/prisma/enums";
+import { EnrollmentStatus,  ProfileStatus,  Role} from "../../../generated/prisma/enums";
 
 export  interface IUser{
   search?: string;
@@ -14,7 +14,7 @@ export  interface IUser{
 
 export interface ITeacher {
   search?: string;
-  status?: TeacherStatus;
+  status?: ProfileStatus;
   isActive?: boolean;
   sortBy?: string;
   sortOrder?: 'asc' | 'desc';
@@ -25,7 +25,7 @@ export interface ITeacher {
 
 export interface IStudent {
   search?: string;
-  status?: StudentStatus;
+  status?: ProfileStatus;
   batch?: number;
   semester?: number;
   isActive?: boolean;
@@ -49,7 +49,7 @@ export interface IEnrollment {
 export interface IResult {
   search?: string;
   published?: string;
-  sortBy?: 'createdAt' | 'marks' | 'gradePoint';
+  sortBy?: 'createdAt' | 'marks';
   sortOrder?: 'asc' | 'desc';
   page?: number;
   limit?: number;

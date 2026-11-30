@@ -2,6 +2,7 @@ import { NextFunction, Request, Response } from "express";
 import catchAsync from "../../utils/catchAsync";
 import { routineService } from "./routine.service";
 import response from "../../utils/clientResponse";
+import { RequestUser } from "../../middleWear/auth";
 
 const createClassRoutine = catchAsync(async (req:Request, res:Response, next:NextFunction) => {
   const result = await routineService.createClassRoutine(req.body)
@@ -28,7 +29,10 @@ const getAllClassRoutines = catchAsync(async (req:Request, res:Response) => {
 });
 const getSingleClassRoutines = catchAsync(async (req: Request, res: Response) => {
   const id = req.params.id!;
-  const result = await routineService.getSingleRoutine(id as string);
+  const result = await routineService.getSingleRoutine(
+    id as string,
+    req.user as RequestUser,
+  );
 
   response(res, {
     status: 200,

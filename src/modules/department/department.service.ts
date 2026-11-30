@@ -27,14 +27,24 @@ const createDepartment = async (payload: IDepartment) => {
   return department;
 };
 
+const normalizePagination = (query: IQuery) => {
+  const requestedPage = Number(query.page);
+  const requestedLimit = Number(query.limit);
+  const page = Number.isFinite(requestedPage)
+    ? Math.max(Math.trunc(requestedPage), 1)
+    : 1;
+  const limit = Number.isFinite(requestedLimit)
+    ? Math.min(Math.max(Math.trunc(requestedLimit), 1), 100)
+    : 10;
+  return { page, limit, skip: (page - 1) * limit };
+};
+
 const getAllDepartment = async (query: IQuery) => {
-  const { search, isActive, page = 1, limit = 10 } = query;
+  const { search, isActive } = query;
   const active =
     isActive === 'ACTIVE' ? true : isActive === 'BLOCKED' ? false : undefined;
 
-  const limitNumber = Number(limit);
-  const numberPage = Number(page);
-  const skip = (numberPage - 1) * limitNumber;
+  const { page, limit, skip } = normalizePagination(query);
 
   const where: Prisma.DepartmentWhereInput = {
     ...(active !== undefined && {
@@ -51,7 +61,7 @@ const getAllDepartment = async (query: IQuery) => {
   const result = await prisma.department.findMany({
     where,
     skip,
-    take: limitNumber,
+    take: limit,
   });
 
   const total = await prisma.department.count({
@@ -61,10 +71,11 @@ const getAllDepartment = async (query: IQuery) => {
   return {
     data: result,
     meta: {
-      page: numberPage,
-      limit: limitNumber,
+      page,
+      limit,
+      skip,
       total,
-      totalPage: Math.ceil(total / limitNumber),
+      totalPage: Math.ceil(total / limit),
     },
   };
 };

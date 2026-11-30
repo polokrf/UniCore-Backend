@@ -58,6 +58,7 @@ export const ModelName = {
   Department: 'Department',
   Enrollment: 'Enrollment',
   Payment: 'Payment',
+  PaymentAttempt: 'PaymentAttempt',
   Result: 'Result',
   Semester: 'Semester',
   StudentProfile: 'StudentProfile',
@@ -141,6 +142,7 @@ export const DepartmentScalarFieldEnum = {
   name: 'name',
   code: 'code',
   description: 'description',
+  headId: 'headId',
   isActive: 'isActive',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -182,12 +184,35 @@ export const PaymentScalarFieldEnum = {
 export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeof PaymentScalarFieldEnum]
 
 
+export const PaymentAttemptScalarFieldEnum = {
+  id: 'id',
+  enrollmentId: 'enrollmentId',
+  paymentId: 'paymentId',
+  attemptNumber: 'attemptNumber',
+  merchantInvoiceNumber: 'merchantInvoiceNumber',
+  bkashPaymentId: 'bkashPaymentId',
+  callbackToken: 'callbackToken',
+  activeEnrollmentId: 'activeEnrollmentId',
+  status: 'status',
+  amount: 'amount',
+  currency: 'currency',
+  payerReference: 'payerReference',
+  gatewayResponse: 'gatewayResponse',
+  resolution: 'resolution',
+  lastQueryAt: 'lastQueryAt',
+  resolvedAt: 'resolvedAt',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PaymentAttemptScalarFieldEnum = (typeof PaymentAttemptScalarFieldEnum)[keyof typeof PaymentAttemptScalarFieldEnum]
+
+
 export const ResultScalarFieldEnum = {
   id: 'id',
   enrollmentId: 'enrollmentId',
   marks: 'marks',
-  grade: 'grade',
-  gradePoint: 'gradePoint',
   published: 'published',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -198,11 +223,12 @@ export type ResultScalarFieldEnum = (typeof ResultScalarFieldEnum)[keyof typeof 
 
 export const SemesterScalarFieldEnum = {
   id: 'id',
-  name: 'name',
+  term: 'term',
   year: 'year',
   startDate: 'startDate',
   endDate: 'endDate',
-  isActive: 'isActive',
+  isCurrent: 'isCurrent',
+  enrollmentOpen: 'enrollmentOpen',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -222,7 +248,7 @@ export const StudentProfileScalarFieldEnum = {
   gender: 'gender',
   address: 'address',
   status: 'status',
-  isActive: 'isActive',
+  rejectionReason: 'rejectionReason',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -243,7 +269,6 @@ export const TeacherProfileScalarFieldEnum = {
   bio: 'bio',
   status: 'status',
   rejectionReason: 'rejectionReason',
-  isActive: 'isActive',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -253,7 +278,7 @@ export type TeacherProfileScalarFieldEnum = (typeof TeacherProfileScalarFieldEnu
 
 export const UserScalarFieldEnum = {
   id: 'id',
-  firstName: 'firstName',
+  name: 'name',
   email: 'email',
   password: 'password',
   image: 'image',

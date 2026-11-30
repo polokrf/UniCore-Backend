@@ -1,40 +1,85 @@
+import { Prisma } from '../../../generated/prisma/client';
 import { prisma } from '../../lib/prisma';
 import { RequestUser } from '../../middleWear/auth';
 import { IResult, IResultUpdate } from './result.interface';
 import { AppError } from '../../utils/AppError';
+import { withEnrollmentCheckoutLock } from '../payment/payment.service';
+
+// Publishing is only legal for a paid enrollment whose student is still
+// approved and active. Re-read everything inside the caller's transaction and
+// share the checkout/cancellation lock so a cancellation cannot settle after
+// this check but before the publish commits.
+const assertPublishable = async (
+  tx: Prisma.TransactionClient,
+  enrollmentId: string,
+) => {
+  const enrollment = await tx.enrollment.findUnique({
+    where: { id: enrollmentId },
+    select: {
+      status: true,
+      student: {
+        select: {
+          status: true,
+          user: { select: { isActive: true } },
+        },
+      },
+    },
+  });
+
+  if (
+    !enrollment ||
+    enrollment.status !== 'CONFIRMED' ||
+    enrollment.student.status !== 'APPROVED' ||
+    !enrollment.student.user.isActive
+  ) {
+    throw new AppError(
+      409,
+      'result can only be published for a confirmed enrollment of an approved, active student',
+    );
+  }
+};
 
 const createResult = async (payload: IResult) => {
-  const { enrollmentId, grade, gradePoint, marks } = payload;
-  const isEnrolment = await prisma.enrollment.findUniqueOrThrow({
-    where: {
-      id: enrollmentId,
-    },
-  });
+  const { enrollmentId, marks, published } = payload;
 
-  if (isEnrolment.status !== 'CONFIRMED') {
-    throw new AppError(409, 'plz course enrol first');
-  }
+  const run = () =>
+    prisma.$transaction(async tx => {
+      const isEnrolment = await tx.enrollment.findUniqueOrThrow({
+        where: {
+          id: enrollmentId,
+        },
+      });
 
-  const isResult = await prisma.result.findUnique({
-    where: {
-      enrollmentId,
-    },
-  });
+      if (isEnrolment.status !== 'CONFIRMED') {
+        throw new AppError(409, 'plz course enrol first');
+      }
 
-  if (isResult) {
-    throw new AppError(409, 'this result already exits');
-  }
+      const isResult = await tx.result.findUnique({
+        where: {
+          enrollmentId,
+        },
+      });
 
-  const result = await prisma.result.create({
-    data: {
-      enrollmentId,
-      grade,
-      gradePoint,
-      marks,
-    },
-  });
+      if (isResult) {
+        throw new AppError(409, 'this result already exits');
+      }
 
-  return result;
+      if (published === true) {
+        await assertPublishable(tx, enrollmentId);
+      }
+
+      return tx.result.create({
+        data: {
+          enrollmentId,
+          marks,
+          ...(published !== undefined && { published }),
+        },
+      });
+    });
+
+  return published === true
+    ? await withEnrollmentCheckoutLock(enrollmentId, run)
+    : await run();
 };
 
 const getResult = async (userId: string) => {
@@ -42,9 +87,16 @@ const getResult = async (userId: string) => {
     where: {
       userId: userId,
     },
+    include: {
+      user: {
+        select: {
+          isActive: true,
+        },
+      },
+    },
   });
 
-  if (!isStudent.isActive || isStudent.status !== 'APPROVED') {
+  if (!isStudent.user.isActive || isStudent.status !== 'APPROVED') {
     throw new AppError(403, 'this student inActive or not approve');
   }
 
@@ -65,9 +117,16 @@ const getSingleResult = async (id: string, user: RequestUser) => {
     where: {
       userId: user.userId,
     },
+    include: {
+      user: {
+        select: {
+          isActive: true,
+        },
+      },
+    },
   });
 
-  if (!isStudent.isActive || isStudent.status !== 'APPROVED') {
+  if (!isStudent.user.isActive || isStudent.status !== 'APPROVED') {
     throw new AppError(403, 'this student inActive or not approve');
   }
 
@@ -84,13 +143,34 @@ const getSingleResult = async (id: string, user: RequestUser) => {
   return result;
 };
 
-// admin: correct marks / grade, or publish / unpublish. An unpublished result
+// admin: correct marks, or publish / unpublish. An unpublished result
 // disappears from the student's own results. Unknown id -> 404 (Prisma P2025).
 const updateResult = async (id: string, payload: IResultUpdate) => {
-  return prisma.result.update({
-    where: { id },
-    data: payload,
-  });
+  const { marks, published } = payload;
+  const existing = await prisma.result.findUniqueOrThrow({ where: { id } });
+
+  const run = () =>
+    prisma.$transaction(async tx => {
+      // Re-read the row in the transaction so unpublish/correction and a
+      // concurrent cancellation are evaluated against current state.
+      const current = await tx.result.findUniqueOrThrow({ where: { id } });
+
+      if (published === true) {
+        await assertPublishable(tx, current.enrollmentId);
+      }
+
+      return tx.result.update({
+        where: { id },
+        data: {
+          ...(marks !== undefined && { marks }),
+          ...(published !== undefined && { published }),
+        },
+      });
+    });
+
+  return published === true
+    ? await withEnrollmentCheckoutLock(existing.enrollmentId, run)
+    : await run();
 };
 
 export const resultService = {

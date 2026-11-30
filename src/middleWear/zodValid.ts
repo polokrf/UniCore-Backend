@@ -3,25 +3,35 @@ import catchAsync from '../utils/catchAsync';
 import * as z from 'zod';
 import { AppError } from '../utils/AppError';
 
-const zodValid = (payload: z.ZodObject) => {
+type ValidationSource = 'body' | 'query' | 'params';
+
+const zodValid = (
+  payload: z.ZodObject,
+  source: ValidationSource = 'body',
+) => {
   return catchAsync(async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const validPayload = payload.safeParse(req.body);
+    const validPayload = payload.safeParse(req[source]);
 
-      if (!validPayload.success) {
-        throw new AppError(
-          400,
-          validPayload.error.issues[0]?.message ?? 'invalid request data',
-        );
-      }
-
-      req.body = validPayload.data;
-
-      next();
-    } catch (error: any) {
-      console.log(error.message);
-      next(error);
+    if (!validPayload.success) {
+      throw new AppError(
+        400,
+        validPayload.error.issues[0]?.message ?? 'invalid request data',
+      );
     }
+
+    if (source === 'query') {
+      // Express 5 exposes req.query via a getter without a setter.
+      Object.defineProperty(req, 'query', {
+        value: validPayload.data,
+        writable: true,
+        configurable: true,
+        enumerable: true,
+      });
+    } else {
+      (req as any)[source] = validPayload.data;
+    }
+
+    next();
   });
 };
 

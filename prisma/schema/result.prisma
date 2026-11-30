@@ -1,17 +1,13 @@
 model Result {
-  id           String   @id @default(uuid())
-  enrollmentId String   @unique
-
-  marks      Float
-  grade      Grade
-  gradePoint Float
-
-  published Boolean @default(true)
+  id           String  @id @default(uuid())
+  enrollmentId String  @unique
+  marks        Float
+  published    Boolean @default(false)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  enrollment Enrollment @relation(fields: [enrollmentId],references: [id],onDelete: Cascade)
+  enrollment Enrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
 
   @@map("results")
 }

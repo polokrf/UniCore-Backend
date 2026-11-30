@@ -36,33 +36,36 @@ export type SemesterSumAggregateOutputType = {
 
 export type SemesterMinAggregateOutputType = {
   id: string | null
-  name: string | null
+  term: $Enums.SemesterTerm | null
   year: number | null
   startDate: Date | null
   endDate: Date | null
-  isActive: boolean | null
+  isCurrent: boolean | null
+  enrollmentOpen: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type SemesterMaxAggregateOutputType = {
   id: string | null
-  name: string | null
+  term: $Enums.SemesterTerm | null
   year: number | null
   startDate: Date | null
   endDate: Date | null
-  isActive: boolean | null
+  isCurrent: boolean | null
+  enrollmentOpen: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type SemesterCountAggregateOutputType = {
   id: number
-  name: number
+  term: number
   year: number
   startDate: number
   endDate: number
-  isActive: number
+  isCurrent: number
+  enrollmentOpen: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -79,33 +82,36 @@ export type SemesterSumAggregateInputType = {
 
 export type SemesterMinAggregateInputType = {
   id?: true
-  name?: true
+  term?: true
   year?: true
   startDate?: true
   endDate?: true
-  isActive?: true
+  isCurrent?: true
+  enrollmentOpen?: true
   createdAt?: true
   updatedAt?: true
 }
 
 export type SemesterMaxAggregateInputType = {
   id?: true
-  name?: true
+  term?: true
   year?: true
   startDate?: true
   endDate?: true
-  isActive?: true
+  isCurrent?: true
+  enrollmentOpen?: true
   createdAt?: true
   updatedAt?: true
 }
 
 export type SemesterCountAggregateInputType = {
   id?: true
-  name?: true
+  term?: true
   year?: true
   startDate?: true
   endDate?: true
-  isActive?: true
+  isCurrent?: true
+  enrollmentOpen?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -199,11 +205,12 @@ export type SemesterGroupByArgs<ExtArgs extends runtime.Types.Extensions.Interna
 
 export type SemesterGroupByOutputType = {
   id: string
-  name: string
+  term: $Enums.SemesterTerm
   year: number
   startDate: Date
   endDate: Date
-  isActive: boolean
+  isCurrent: boolean
+  enrollmentOpen: boolean
   createdAt: Date
   updatedAt: Date
   _count: SemesterCountAggregateOutputType | null
@@ -233,11 +240,12 @@ export type SemesterWhereInput = {
   OR?: Prisma.SemesterWhereInput[]
   NOT?: Prisma.SemesterWhereInput | Prisma.SemesterWhereInput[]
   id?: Prisma.StringFilter<"Semester"> | string
-  name?: Prisma.StringFilter<"Semester"> | string
+  term?: Prisma.EnumSemesterTermFilter<"Semester"> | $Enums.SemesterTerm
   year?: Prisma.IntFilter<"Semester"> | number
   startDate?: Prisma.DateTimeFilter<"Semester"> | Date | string
   endDate?: Prisma.DateTimeFilter<"Semester"> | Date | string
-  isActive?: Prisma.BoolFilter<"Semester"> | boolean
+  isCurrent?: Prisma.BoolFilter<"Semester"> | boolean
+  enrollmentOpen?: Prisma.BoolFilter<"Semester"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Semester"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Semester"> | Date | string
   offerings?: Prisma.CourseOfferingListRelationFilter
@@ -245,11 +253,12 @@ export type SemesterWhereInput = {
 
 export type SemesterOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  name?: Prisma.SortOrder
+  term?: Prisma.SortOrder
   year?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
-  isActive?: Prisma.SortOrder
+  isCurrent?: Prisma.SortOrder
+  enrollmentOpen?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   offerings?: Prisma.CourseOfferingOrderByRelationAggregateInput
@@ -257,27 +266,29 @@ export type SemesterOrderByWithRelationInput = {
 
 export type SemesterWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  name_year?: Prisma.SemesterNameYearCompoundUniqueInput
+  term_year?: Prisma.SemesterTermYearCompoundUniqueInput
   AND?: Prisma.SemesterWhereInput | Prisma.SemesterWhereInput[]
   OR?: Prisma.SemesterWhereInput[]
   NOT?: Prisma.SemesterWhereInput | Prisma.SemesterWhereInput[]
-  name?: Prisma.StringFilter<"Semester"> | string
+  term?: Prisma.EnumSemesterTermFilter<"Semester"> | $Enums.SemesterTerm
   year?: Prisma.IntFilter<"Semester"> | number
   startDate?: Prisma.DateTimeFilter<"Semester"> | Date | string
   endDate?: Prisma.DateTimeFilter<"Semester"> | Date | string
-  isActive?: Prisma.BoolFilter<"Semester"> | boolean
+  isCurrent?: Prisma.BoolFilter<"Semester"> | boolean
+  enrollmentOpen?: Prisma.BoolFilter<"Semester"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Semester"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Semester"> | Date | string
   offerings?: Prisma.CourseOfferingListRelationFilter
-}, "id" | "name_year">
+}, "id" | "term_year">
 
 export type SemesterOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  name?: Prisma.SortOrder
+  term?: Prisma.SortOrder
   year?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
-  isActive?: Prisma.SortOrder
+  isCurrent?: Prisma.SortOrder
+  enrollmentOpen?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.SemesterCountOrderByAggregateInput
@@ -292,22 +303,24 @@ export type SemesterScalarWhereWithAggregatesInput = {
   OR?: Prisma.SemesterScalarWhereWithAggregatesInput[]
   NOT?: Prisma.SemesterScalarWhereWithAggregatesInput | Prisma.SemesterScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Semester"> | string
-  name?: Prisma.StringWithAggregatesFilter<"Semester"> | string
+  term?: Prisma.EnumSemesterTermWithAggregatesFilter<"Semester"> | $Enums.SemesterTerm
   year?: Prisma.IntWithAggregatesFilter<"Semester"> | number
   startDate?: Prisma.DateTimeWithAggregatesFilter<"Semester"> | Date | string
   endDate?: Prisma.DateTimeWithAggregatesFilter<"Semester"> | Date | string
-  isActive?: Prisma.BoolWithAggregatesFilter<"Semester"> | boolean
+  isCurrent?: Prisma.BoolWithAggregatesFilter<"Semester"> | boolean
+  enrollmentOpen?: Prisma.BoolWithAggregatesFilter<"Semester"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Semester"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Semester"> | Date | string
 }
 
 export type SemesterCreateInput = {
   id?: string
-  name: string
+  term: $Enums.SemesterTerm
   year: number
   startDate: Date | string
   endDate: Date | string
-  isActive?: boolean
+  isCurrent?: boolean
+  enrollmentOpen?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   offerings?: Prisma.CourseOfferingCreateNestedManyWithoutSemesterInput
@@ -315,11 +328,12 @@ export type SemesterCreateInput = {
 
 export type SemesterUncheckedCreateInput = {
   id?: string
-  name: string
+  term: $Enums.SemesterTerm
   year: number
   startDate: Date | string
   endDate: Date | string
-  isActive?: boolean
+  isCurrent?: boolean
+  enrollmentOpen?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   offerings?: Prisma.CourseOfferingUncheckedCreateNestedManyWithoutSemesterInput
@@ -327,11 +341,12 @@ export type SemesterUncheckedCreateInput = {
 
 export type SemesterUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
+  term?: Prisma.EnumSemesterTermFieldUpdateOperationsInput | $Enums.SemesterTerm
   year?: Prisma.IntFieldUpdateOperationsInput | number
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isCurrent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  enrollmentOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   offerings?: Prisma.CourseOfferingUpdateManyWithoutSemesterNestedInput
@@ -339,11 +354,12 @@ export type SemesterUpdateInput = {
 
 export type SemesterUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
+  term?: Prisma.EnumSemesterTermFieldUpdateOperationsInput | $Enums.SemesterTerm
   year?: Prisma.IntFieldUpdateOperationsInput | number
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isCurrent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  enrollmentOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   offerings?: Prisma.CourseOfferingUncheckedUpdateManyWithoutSemesterNestedInput
@@ -351,33 +367,36 @@ export type SemesterUncheckedUpdateInput = {
 
 export type SemesterCreateManyInput = {
   id?: string
-  name: string
+  term: $Enums.SemesterTerm
   year: number
   startDate: Date | string
   endDate: Date | string
-  isActive?: boolean
+  isCurrent?: boolean
+  enrollmentOpen?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type SemesterUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
+  term?: Prisma.EnumSemesterTermFieldUpdateOperationsInput | $Enums.SemesterTerm
   year?: Prisma.IntFieldUpdateOperationsInput | number
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isCurrent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  enrollmentOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SemesterUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
+  term?: Prisma.EnumSemesterTermFieldUpdateOperationsInput | $Enums.SemesterTerm
   year?: Prisma.IntFieldUpdateOperationsInput | number
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isCurrent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  enrollmentOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -387,18 +406,19 @@ export type SemesterScalarRelationFilter = {
   isNot?: Prisma.SemesterWhereInput
 }
 
-export type SemesterNameYearCompoundUniqueInput = {
-  name: string
+export type SemesterTermYearCompoundUniqueInput = {
+  term: $Enums.SemesterTerm
   year: number
 }
 
 export type SemesterCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  name?: Prisma.SortOrder
+  term?: Prisma.SortOrder
   year?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
-  isActive?: Prisma.SortOrder
+  isCurrent?: Prisma.SortOrder
+  enrollmentOpen?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -409,22 +429,24 @@ export type SemesterAvgOrderByAggregateInput = {
 
 export type SemesterMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  name?: Prisma.SortOrder
+  term?: Prisma.SortOrder
   year?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
-  isActive?: Prisma.SortOrder
+  isCurrent?: Prisma.SortOrder
+  enrollmentOpen?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type SemesterMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  name?: Prisma.SortOrder
+  term?: Prisma.SortOrder
   year?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
-  isActive?: Prisma.SortOrder
+  isCurrent?: Prisma.SortOrder
+  enrollmentOpen?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -447,32 +469,30 @@ export type SemesterUpdateOneRequiredWithoutOfferingsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SemesterUpdateToOneWithWhereWithoutOfferingsInput, Prisma.SemesterUpdateWithoutOfferingsInput>, Prisma.SemesterUncheckedUpdateWithoutOfferingsInput>
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
+export type EnumSemesterTermFieldUpdateOperationsInput = {
+  set?: $Enums.SemesterTerm
 }
 
 export type SemesterCreateWithoutOfferingsInput = {
   id?: string
-  name: string
+  term: $Enums.SemesterTerm
   year: number
   startDate: Date | string
   endDate: Date | string
-  isActive?: boolean
+  isCurrent?: boolean
+  enrollmentOpen?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type SemesterUncheckedCreateWithoutOfferingsInput = {
   id?: string
-  name: string
+  term: $Enums.SemesterTerm
   year: number
   startDate: Date | string
   endDate: Date | string
-  isActive?: boolean
+  isCurrent?: boolean
+  enrollmentOpen?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -495,22 +515,24 @@ export type SemesterUpdateToOneWithWhereWithoutOfferingsInput = {
 
 export type SemesterUpdateWithoutOfferingsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
+  term?: Prisma.EnumSemesterTermFieldUpdateOperationsInput | $Enums.SemesterTerm
   year?: Prisma.IntFieldUpdateOperationsInput | number
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isCurrent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  enrollmentOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SemesterUncheckedUpdateWithoutOfferingsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
+  term?: Prisma.EnumSemesterTermFieldUpdateOperationsInput | $Enums.SemesterTerm
   year?: Prisma.IntFieldUpdateOperationsInput | number
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isCurrent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  enrollmentOpen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -548,11 +570,12 @@ export type SemesterCountOutputTypeCountOfferingsArgs<ExtArgs extends runtime.Ty
 
 export type SemesterSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  name?: boolean
+  term?: boolean
   year?: boolean
   startDate?: boolean
   endDate?: boolean
-  isActive?: boolean
+  isCurrent?: boolean
+  enrollmentOpen?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   offerings?: boolean | Prisma.Semester$offeringsArgs<ExtArgs>
@@ -561,38 +584,41 @@ export type SemesterSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
 
 export type SemesterSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  name?: boolean
+  term?: boolean
   year?: boolean
   startDate?: boolean
   endDate?: boolean
-  isActive?: boolean
+  isCurrent?: boolean
+  enrollmentOpen?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["semester"]>
 
 export type SemesterSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  name?: boolean
+  term?: boolean
   year?: boolean
   startDate?: boolean
   endDate?: boolean
-  isActive?: boolean
+  isCurrent?: boolean
+  enrollmentOpen?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["semester"]>
 
 export type SemesterSelectScalar = {
   id?: boolean
-  name?: boolean
+  term?: boolean
   year?: boolean
   startDate?: boolean
   endDate?: boolean
-  isActive?: boolean
+  isCurrent?: boolean
+  enrollmentOpen?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type SemesterOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "year" | "startDate" | "endDate" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["semester"]>
+export type SemesterOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "term" | "year" | "startDate" | "endDate" | "isCurrent" | "enrollmentOpen" | "createdAt" | "updatedAt", ExtArgs["result"]["semester"]>
 export type SemesterInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   offerings?: boolean | Prisma.Semester$offeringsArgs<ExtArgs>
   _count?: boolean | Prisma.SemesterCountOutputTypeDefaultArgs<ExtArgs>
@@ -607,11 +633,12 @@ export type $SemesterPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    name: string
+    term: $Enums.SemesterTerm
     year: number
     startDate: Date
     endDate: Date
-    isActive: boolean
+    isCurrent: boolean
+    enrollmentOpen: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["semester"]>
@@ -1039,11 +1066,12 @@ export interface Prisma__SemesterClient<T, Null = never, ExtArgs extends runtime
  */
 export interface SemesterFieldRefs {
   readonly id: Prisma.FieldRef<"Semester", 'String'>
-  readonly name: Prisma.FieldRef<"Semester", 'String'>
+  readonly term: Prisma.FieldRef<"Semester", 'SemesterTerm'>
   readonly year: Prisma.FieldRef<"Semester", 'Int'>
   readonly startDate: Prisma.FieldRef<"Semester", 'DateTime'>
   readonly endDate: Prisma.FieldRef<"Semester", 'DateTime'>
-  readonly isActive: Prisma.FieldRef<"Semester", 'Boolean'>
+  readonly isCurrent: Prisma.FieldRef<"Semester", 'Boolean'>
+  readonly enrollmentOpen: Prisma.FieldRef<"Semester", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Semester", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Semester", 'DateTime'>
 }

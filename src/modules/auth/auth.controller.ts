@@ -1,9 +1,34 @@
-import { NextFunction, Request, Response } from "express";
+import { CookieOptions, NextFunction, Request, Response } from "express";
 import catchAsync from "../../utils/catchAsync";
 import { authService } from "./auth.service";
 import response from "../../utils/clientResponse";
 import config from "../../config";
-import { assert } from "node:console";
+import { jwtToken } from "../../utils/jwt";
+
+const authCookieOptions = (maxAgeMs?: number): CookieOptions => ({
+  httpOnly: true,
+  secure: config.mode !== "development",
+  sameSite: "lax",
+  path: "/",
+  ...(maxAgeMs === undefined ? {} : { maxAge: maxAgeMs }),
+});
+
+const setAuthCookies = (
+  res: Response,
+  accessToken: string,
+  refreshToken: string,
+): void => {
+  res.cookie(
+    "accessToken",
+    accessToken,
+    authCookieOptions(jwtToken.getTokenMaxAgeMs(accessToken)),
+  );
+  res.cookie(
+    "refreshToken",
+    refreshToken,
+    authCookieOptions(jwtToken.getTokenMaxAgeMs(refreshToken)),
+  );
+};
 
 const userRegister = catchAsync(async (req:Request, res:Response, next:NextFunction) => {
    await authService.userRegister(req.body)
@@ -19,30 +44,14 @@ const userRegister = catchAsync(async (req:Request, res:Response, next:NextFunct
 const registerEmailVerify = catchAsync(async (req: Request, res: Response, next: NextFunction) => {
   const { user, accessToken, refreshToken } = await authService.registerEmailVerify(req.body)
 
-  // console.log(accessToken,refreshToken,'accessToken','refreshToken')
-  
-  res.cookie('accessToken', accessToken, {
-    httpOnly: true,
-    secure: config.mode === 'development' ? false : true,
-    sameSite: config.mode === 'development' ? 'lax' : 'none',
-    maxAge: 1000 * 60 * 60 * 1,
-  });
+  setAuthCookies(res, accessToken, refreshToken);
 
-  res.cookie('refreshToken', refreshToken, {
-    httpOnly: true,
-    secure: config.mode === 'development' ? false : true,
-    sameSite: config.mode === 'development' ? 'lax' : 'none',
-    maxAge: 1000 * 60 * 60 * 7,
-  });
-  
   response(res, {
     status: 200,
     success: true,
     message: 'user register successful',
     data: {
       user,
-      accessToken,
-      refreshToken
     }
   });
 
@@ -61,55 +70,36 @@ const reSendOtp = catchAsync(async(req:Request, res:Response, next:NextFunction)
 })
 
 
-const userLogin = catchAsync(async (req:Request, res:Response, next:NextFunction) => {
+const userLogin = catchAsync(async (req:Request,res:Response, next:NextFunction) => {
   const { accessToken, refreshToken } = await authService.userLogin(req.body)
 
-  res.cookie('accessToken', accessToken, {
-    httpOnly: true,
-    secure: config.mode === 'development' ? false : true,
-    sameSite: config.mode === 'development' ? 'lax' : 'none',
-    maxAge: 1000 * 60 * 60 * 1,
-  });
-
-  res.cookie('refreshToken', refreshToken, {
-    httpOnly: true,
-    secure: config.mode === 'development' ? false : true,
-    sameSite: config.mode === 'development' ? 'lax' : 'none',
-    maxAge: 1000 * 60 * 60 * 7,
-  });
+  setAuthCookies(res, accessToken, refreshToken);
 
   response(res, {
     status: 200,
     success: true,
     message: 'user login successful',
-    data: {
-      accessToken,
-      refreshToken,
-    },
+    data: null,
   });
-  
+
 })
 
 
 const logOut = catchAsync(async (req:Request, res:Response, next:NextFunction) => {
-  
-  res.clearCookie('accessToken', {
-    httpOnly: true,
-    secure: config.mode === 'development' ? false : true,
-    sameSite: config.mode === 'development' ? 'lax' : 'none',
-  });
 
-  res.clearCookie('refreshToken', {
-    httpOnly: true,
-    secure: config.mode === 'development' ? false : true,
-    sameSite: config.mode === 'development' ? 'lax' : 'none',
-  });
+  await Promise.all([
+    jwtToken.revokeToken(req.cookies?.accessToken),
+    jwtToken.revokeToken(req.cookies?.refreshToken),
+  ]);
+
+  res.clearCookie('accessToken', authCookieOptions());
+  res.clearCookie('refreshToken', authCookieOptions());
 
   response(res, {
     status: 200,
     success: true,
     message: 'LogOut successful',
-   
+
   });
 
 
@@ -138,5 +128,3 @@ export const authController = {
   registerEmailVerify,
   reSendOtp
 }
-
-

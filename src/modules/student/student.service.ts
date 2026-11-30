@@ -70,7 +70,9 @@ const getStudentProfile = async (id: string) => {
     where: {
       userId: id,
       status: 'APPROVED',
-      isActive: true,
+      user: {
+        isActive: true,
+      },
     },
   });
 
@@ -81,7 +83,9 @@ const getSingleStudentProfile = async (id: string) => {
   const result = await prisma.studentProfile.findUniqueOrThrow({
     where: {
       id: id,
-      isActive: true,
+      user: {
+        isActive: true,
+      },
     },
   });
 

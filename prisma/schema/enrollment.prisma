@@ -1,21 +1,22 @@
 model Enrollment {
-  id               String @id @default(uuid())
+  id               String           @id @default(uuid())
   studentId        String
   courseOfferingId String
+  status           EnrollmentStatus @default(PENDING)
+  enrolledAt       DateTime?
 
-  status EnrollmentStatus @default(PENDING)
-
-  enrolledAt DateTime?
-
-  payments Payment?
-  result   Result?
+  payment         Payment?
+  paymentAttempts PaymentAttempt[]
+  result          Result?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  student        StudentProfile @relation(fields: [studentId], references: [id])
-  courseOffering CourseOffering @relation(fields: [courseOfferingId], references: [id])
+  student        StudentProfile @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  courseOffering CourseOffering @relation(fields: [courseOfferingId], references: [id], onDelete: Restrict)
 
   @@unique([studentId, courseOfferingId])
+  @@index([courseOfferingId])
+  @@index([status])
   @@map("enrollments")
 }

@@ -2,6 +2,7 @@ import { prisma } from '../../lib/prisma';
 import {
   IAssignTeacher,
   ICourseOffering,
+  IListOfferingsQuery,
   IUpdateOffer,
 } from './courseOffering.interface';
 import { AppError } from '../../utils/AppError';
@@ -39,11 +40,7 @@ const assertTeacherEligible = async (
   offeringId?: string,
 ) => {
   // blocking a user only flips User.isActive, so check the account as well
-  if (
-    teacher.status !== 'APPROVED' ||
-    !teacher.isActive ||
-    !teacher.user.isActive
-  ) {
+  if (teacher.status !== 'APPROVED' || !teacher.user.isActive) {
     throw new AppError(409, 'This teacher is not approved or active');
   }
   if (courseDepartmentId !== teacher.departmentId) {
@@ -88,7 +85,7 @@ const assertTeacherEligible = async (
 const offeringWithTeacher = {
   course: true,
   semester: true,
-  teacher: { include: { user: { select: { firstName: true, email: true } } } },
+  teacher: { include: { user: { select: { name: true, email: true } } } },
 } satisfies Prisma.CourseOfferingInclude;
 
 // Create an offering, optionally with its teacher. Everything runs in ONE
@@ -96,7 +93,7 @@ const offeringWithTeacher = {
 const createCourseOffering = async (payload: ICourseOffering) => {
   const { courseId, semesterId, capacity, section, fee, teacherId } = payload;
 
-  return prisma.$transaction(async tx => {
+  const result = await prisma.$transaction(async tx => {
     const isExitCourseOffering = await tx.courseOffering.findUnique({
       where: {
         courseId_semesterId_section: {
@@ -117,21 +114,18 @@ const createCourseOffering = async (payload: ICourseOffering) => {
     if (!isCourse?.isActive) {
       throw new AppError(409, 'this courseOffering not available right now');
     }
-    const isSemester = await tx.semester.findUniqueOrThrow({
+    await tx.semester.findUniqueOrThrow({
       where: {
         id: semesterId,
       },
     });
-    if (!isSemester.isActive) {
-      throw new AppError(409, 'this courseOffering not available right now');
-    }
 
     if (teacherId) {
       const teacher = await findTeacherOrThrow(tx, teacherId);
       await assertTeacherEligible(tx, teacher, isCourse.departmentId);
     }
 
-   const result = await tx.courseOffering.create({
+   return tx.courseOffering.create({
       data: {
         courseId,
         semesterId,
@@ -142,24 +136,38 @@ const createCourseOffering = async (payload: ICourseOffering) => {
       },
       include: offeringWithTeacher,
     });
-
-    syncCourseEmbedding(result?.id)
-
-    return result 
   });
+
+  // Index only committed state; awaiting keeps indexing failures observable.
+  await upsertCourseEmbedding(result.id);
+  return result;
 };
 
-const getAllCourseOffering = async () => {
-  const result = await prisma.courseOffering.findMany({
-    where: {
-      isActive: true,
-    },
-    include: {
-      course: true,
-    },
-  });
+const getAllCourseOffering = async (query: IListOfferingsQuery = {}) => {
+  const requestedPage = Number(query.page);
+  const requestedLimit = Number(query.limit);
+  const page = Number.isFinite(requestedPage)
+    ? Math.max(Math.trunc(requestedPage), 1)
+    : 1;
+  const limit = Number.isFinite(requestedLimit)
+    ? Math.min(Math.max(Math.trunc(requestedLimit), 1), 100)
+    : 10;
+  const skip = (page - 1) * limit;
 
-  return result;
+  const [result, total] = await Promise.all([
+    prisma.courseOffering.findMany({
+      where: { isActive: true },
+      include: { course: true },
+      skip,
+      take: limit,
+    }),
+    prisma.courseOffering.count({ where: { isActive: true } }),
+  ]);
+
+  return {
+    data: result,
+    meta: { page, limit, skip, total, totalPage: Math.ceil(total / limit) },
+  };
 };
 
 const getSingleCourseOffering = async (id: string) => {
@@ -174,16 +182,47 @@ const getSingleCourseOffering = async (id: string) => {
 };
 
 const updateCourseOffering = async (payload: IUpdateOffer, id: string) => {
-  const result = await prisma.courseOffering.update({
-    where: {
-      id: id,
-    },
-    data: {
-      ...payload,
-    },
+  const result = await prisma.$transaction(async tx => {
+    // Same key as enrollment creation: re-read capacity and the non-cancelled
+    // seat count in one serialized view before shrinking the offering.
+    await tx.$queryRaw`SELECT 1 FROM (SELECT pg_advisory_xact_lock(hashtext(${`unicore:enroll-offer:${id}`}::text))) AS lock`;
+
+    const offering = await tx.courseOffering.findUniqueOrThrow({
+      where: { id },
+    });
+
+    // Check every requested capacity change, including limiting an offering
+    // that was previously unlimited. Otherwise an admin could set a finite
+    // capacity below the number of students already enrolled.
+    if (payload.capacity !== undefined) {
+      const activeEnrollments = await tx.enrollment.count({
+        where: {
+          courseOfferingId: id,
+          status: { not: 'CANCELLED' },
+        },
+      });
+      if (payload.capacity < activeEnrollments) {
+        throw new AppError(
+          409,
+          'capacity cannot be lower than the number of active enrollments',
+        );
+      }
+    }
+
+    const { section, capacity, fee, isActive } = payload;
+    return tx.courseOffering.update({
+      where: { id },
+      data: {
+        ...(section !== undefined && { section }),
+        ...(capacity !== undefined && { capacity }),
+        ...(fee !== undefined && { fee }),
+        ...(isActive !== undefined && { isActive }),
+      },
+    });
   });
-  
-  syncCourseEmbedding(result.id)
+
+  // The indexer re-reads the offering, so it sees the committed isActive value.
+  await upsertCourseEmbedding(result.id);
   return result;
 };
 
@@ -229,8 +268,8 @@ const assignCourseOfferingTeacher = async (
     include: offeringWithTeacher,
   });
 
-  syncCourseEmbedding(result.id)
-  return result
+  await upsertCourseEmbedding(result.id);
+  return result;
 };
 
 // Class roster of one offering.
@@ -280,7 +319,7 @@ const getRoster = async (id: string, user: RequestUser, query: RosterQuery) => {
       student: {
         OR: [
           { studentId: { contains: search, mode: 'insensitive' } },
-          { user: { firstName: { contains: search, mode: 'insensitive' } } },
+          { user: { name: { contains: search, mode: 'insensitive' } } },
           { user: { email: { contains: search, mode: 'insensitive' } } },
         ],
       },
@@ -292,7 +331,7 @@ const getRoster = async (id: string, user: RequestUser, query: RosterQuery) => {
       where,
       skip: (page - 1) * limit,
       take: limit,
-      orderBy: { student: { user: { firstName: 'asc' } } },
+      orderBy: { student: { user: { name: 'asc' } } },
       select: {
         id: true,
         status: true,
@@ -303,7 +342,7 @@ const getRoster = async (id: string, user: RequestUser, query: RosterQuery) => {
             studentId: true,
             batch: true,
             semester: true,
-            user: { select: { firstName: true, email: true, image: true } },
+            user: { select: { name: true, email: true, image: true } },
           },
         },
       },
@@ -331,7 +370,7 @@ const getRoster = async (id: string, user: RequestUser, query: RosterQuery) => {
         title: offering.course.title,
         credit: offering.course.credit,
       },
-      semester: { name: offering.semester.name, year: offering.semester.year },
+      semester: { name: offering.semester.term, year: offering.semester.year },
     },
     // summary ignores search / status filters on purpose
     summary: {
@@ -345,11 +384,6 @@ const getRoster = async (id: string, user: RequestUser, query: RosterQuery) => {
   };
 };
 
-
-
-const syncCourseEmbedding =(courseOfferingId:string)=>{
-  upsertCourseEmbedding(courseOfferingId).catch(error=> console.error("chat : failed to in courseOffering",error))
-}
 
 export const courseOfferingService = {
   createCourseOffering,

@@ -1,10 +1,12 @@
+import { Gender } from '../../../generated/prisma/enums';
+
 export interface IStudent {
   departmentId: string;
   batch: number;
   phone: string;
   dateOfBirth: string;
-  gender:string;
-  address:string;
+  gender: Gender;
+  address: string;
 }
 
 

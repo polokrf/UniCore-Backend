@@ -1,9 +1,5 @@
 import { Prisma } from '../../../generated/prisma/client';
-import {
-  Role,
-  StudentStatus,
-  TeacherStatus,
-} from '../../../generated/prisma/enums';
+import { ProfileStatus, Role } from '../../../generated/prisma/enums';
 import { prisma } from '../../lib/prisma';
 import {
   IEnrollment,
@@ -14,6 +10,7 @@ import {
 } from './admin.interface';
 import crypto from 'crypto';
 import { AppError } from '../../utils/AppError';
+import { paymentService } from '../payment/payment.service';
 
 const getAllUsers = async (query: IUser) => {
   const {
@@ -45,7 +42,7 @@ const getAllUsers = async (query: IUser) => {
     ...(search && {
       OR: [
         {
-          firstName: {
+          name: {
             contains: search,
             mode: 'insensitive',
           },
@@ -60,7 +57,7 @@ const getAllUsers = async (query: IUser) => {
     }),
   };
 
-  const allowedSortFields = ['createdAt', 'firstName', 'email', 'role'];
+  const allowedSortFields = ['createdAt', 'name', 'email', 'role'];
   const safeSortBy = allowedSortFields.includes(sortBy) ? sortBy : 'createdAt';
 
   const [users, total] = await prisma.$transaction([
@@ -118,7 +115,7 @@ const getAllTeacher = async (query: ITeacher) => {
     }),
 
     ...(isActiveBoolean !== undefined && {
-      isActive: isActiveBoolean,
+      user: { isActive: isActiveBoolean },
     }),
 
     ...(search && {
@@ -137,7 +134,7 @@ const getAllTeacher = async (query: ITeacher) => {
         },
         {
           user: {
-            firstName: {
+            name: {
               contains: search,
               mode: 'insensitive',
             },
@@ -242,7 +239,7 @@ const getAllStudent = async (query: IStudent) => {
       }),
 
     ...(isActiveBoolean !== undefined && {
-      isActive: isActiveBoolean,
+      user: { isActive: isActiveBoolean },
     }),
 
     ...(search && {
@@ -261,7 +258,7 @@ const getAllStudent = async (query: IStudent) => {
         },
         {
           user: {
-            firstName: {
+            name: {
               contains: search,
               mode: 'insensitive',
             },
@@ -287,7 +284,11 @@ const getAllStudent = async (query: IStudent) => {
     prisma.studentProfile.findMany({
       where,
       include: {
-        user: true,
+        user: {
+          omit: {
+            password: true,
+          },
+        },
         department: true,
       },
       orderBy: {
@@ -346,7 +347,7 @@ const getAllEnrolment = async (query: IEnrollment) => {
         {
           student: {
             user: {
-              firstName: {
+              name: {
                 contains: search,
                 mode: 'insensitive',
               },
@@ -411,12 +412,20 @@ const getAllEnrolment = async (query: IEnrollment) => {
             semester: true,
             teacher: {
               include: {
-                user: true,
+                user: {
+                  omit: {
+                    password: true,
+                  },
+                },
               },
             },
           },
         },
-        payments: true,
+        payment: {
+          omit: {
+            gatewayResponse: true,
+          },
+        },
         result: true,
       },
       orderBy: {
@@ -484,7 +493,7 @@ const getAllResult = async (query: IResult) => {
           enrollment: {
             student: {
               user: {
-                firstName: {
+                name: {
                   contains: search,
                   mode: 'insensitive',
                 },
@@ -508,7 +517,7 @@ const getAllResult = async (query: IResult) => {
     }),
   };
 
-  const allowedSortFields = ['createdAt', 'marks', 'grade'];
+  const allowedSortFields = ['createdAt', 'marks'];
   const safeSortBy = allowedSortFields.includes(sortBy) ? sortBy : 'createdAt';
   const safeSortOrder = sortOrder === 'asc' ? 'asc' : 'desc';
 
@@ -554,7 +563,7 @@ const getAllResult = async (query: IResult) => {
   };
 };
 
-const updateTeacherStatus = async (id: string, status: TeacherStatus) => {
+const updateTeacherStatus = async (id: string, status:ProfileStatus) => {
   const teacher = await prisma.teacherProfile.findUniqueOrThrow({
     where: {
       id,
@@ -606,7 +615,7 @@ const updateTeacherStatus = async (id: string, status: TeacherStatus) => {
   return result;
 };
 
-const updateStudentStatus = async (id: string, status: StudentStatus) => {
+const updateStudentStatus = async (id: string, status:ProfileStatus) => {
   const student = await prisma.studentProfile.findUniqueOrThrow({
     where: {
       id,
@@ -647,6 +656,12 @@ const updateStudentStatus = async (id: string, status: StudentStatus) => {
 
   return result;
 };
+
+const reconcilePaymentAttempt = async (payload: {
+  attemptId: string;
+  paymentID: string;
+}) => paymentService.reconcilePaymentAttempt(payload);
+
 export const adminService = {
   getAllEnrolment,
   getAllUsers,
@@ -655,4 +670,5 @@ export const adminService = {
   getAllResult,
   updateTeacherStatus,
   updateStudentStatus,
+  reconcilePaymentAttempt,
 };

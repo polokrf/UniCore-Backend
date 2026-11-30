@@ -1,17 +1,17 @@
 model Semester {
-  id        String   @id @default(uuid())
-  name      String
-  year      Int
+  id             String       @id @default(uuid())
+  term           SemesterTerm
+  year           Int
+  startDate      DateTime
+  endDate        DateTime
+  isCurrent      Boolean      @default(false)
+  enrollmentOpen Boolean      @default(false)
 
-  startDate DateTime
-  endDate   DateTime
-
-  isActive  Boolean  @default(true)
   offerings CourseOffering[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@unique([name, year])
+  @@unique([term, year])
   @@map("semesters")
 }

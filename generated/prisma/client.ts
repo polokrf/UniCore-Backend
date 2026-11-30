@@ -77,6 +77,11 @@ export type Enrollment = Prisma.EnrollmentModel
  */
 export type Payment = Prisma.PaymentModel
 /**
+ * Model PaymentAttempt
+ *
+ */
+export type PaymentAttempt = Prisma.PaymentAttemptModel
+/**
  * Model Result
  * 
  */

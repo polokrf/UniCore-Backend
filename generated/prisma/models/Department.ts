@@ -29,6 +29,7 @@ export type DepartmentMinAggregateOutputType = {
   name: string | null
   code: string | null
   description: string | null
+  headId: string | null
   isActive: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -39,6 +40,7 @@ export type DepartmentMaxAggregateOutputType = {
   name: string | null
   code: string | null
   description: string | null
+  headId: string | null
   isActive: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -49,6 +51,7 @@ export type DepartmentCountAggregateOutputType = {
   name: number
   code: number
   description: number
+  headId: number
   isActive: number
   createdAt: number
   updatedAt: number
@@ -61,6 +64,7 @@ export type DepartmentMinAggregateInputType = {
   name?: true
   code?: true
   description?: true
+  headId?: true
   isActive?: true
   createdAt?: true
   updatedAt?: true
@@ -71,6 +75,7 @@ export type DepartmentMaxAggregateInputType = {
   name?: true
   code?: true
   description?: true
+  headId?: true
   isActive?: true
   createdAt?: true
   updatedAt?: true
@@ -81,6 +86,7 @@ export type DepartmentCountAggregateInputType = {
   name?: true
   code?: true
   description?: true
+  headId?: true
   isActive?: true
   createdAt?: true
   updatedAt?: true
@@ -164,6 +170,7 @@ export type DepartmentGroupByOutputType = {
   name: string
   code: string
   description: string | null
+  headId: string | null
   isActive: boolean
   createdAt: Date
   updatedAt: Date
@@ -195,11 +202,13 @@ export type DepartmentWhereInput = {
   name?: Prisma.StringFilter<"Department"> | string
   code?: Prisma.StringFilter<"Department"> | string
   description?: Prisma.StringNullableFilter<"Department"> | string | null
+  headId?: Prisma.StringNullableFilter<"Department"> | string | null
   isActive?: Prisma.BoolFilter<"Department"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Department"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Department"> | Date | string
+  head?: Prisma.XOR<Prisma.TeacherProfileNullableScalarRelationFilter, Prisma.TeacherProfileWhereInput> | null
   teachers?: Prisma.TeacherProfileListRelationFilter
-  student?: Prisma.StudentProfileListRelationFilter
+  students?: Prisma.StudentProfileListRelationFilter
   courses?: Prisma.CourseListRelationFilter
 }
 
@@ -208,17 +217,20 @@ export type DepartmentOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   code?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  headId?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  head?: Prisma.TeacherProfileOrderByWithRelationInput
   teachers?: Prisma.TeacherProfileOrderByRelationAggregateInput
-  student?: Prisma.StudentProfileOrderByRelationAggregateInput
+  students?: Prisma.StudentProfileOrderByRelationAggregateInput
   courses?: Prisma.CourseOrderByRelationAggregateInput
 }
 
 export type DepartmentWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   code?: string
+  headId?: string
   AND?: Prisma.DepartmentWhereInput | Prisma.DepartmentWhereInput[]
   OR?: Prisma.DepartmentWhereInput[]
   NOT?: Prisma.DepartmentWhereInput | Prisma.DepartmentWhereInput[]
@@ -227,16 +239,18 @@ export type DepartmentWhereUniqueInput = Prisma.AtLeast<{
   isActive?: Prisma.BoolFilter<"Department"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Department"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Department"> | Date | string
+  head?: Prisma.XOR<Prisma.TeacherProfileNullableScalarRelationFilter, Prisma.TeacherProfileWhereInput> | null
   teachers?: Prisma.TeacherProfileListRelationFilter
-  student?: Prisma.StudentProfileListRelationFilter
+  students?: Prisma.StudentProfileListRelationFilter
   courses?: Prisma.CourseListRelationFilter
-}, "id" | "code">
+}, "id" | "code" | "headId">
 
 export type DepartmentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   code?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  headId?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -253,6 +267,7 @@ export type DepartmentScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"Department"> | string
   code?: Prisma.StringWithAggregatesFilter<"Department"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"Department"> | string | null
+  headId?: Prisma.StringNullableWithAggregatesFilter<"Department"> | string | null
   isActive?: Prisma.BoolWithAggregatesFilter<"Department"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Department"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Department"> | Date | string
@@ -266,8 +281,9 @@ export type DepartmentCreateInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  head?: Prisma.TeacherProfileCreateNestedOneWithoutHeadOfDepartmentInput
   teachers?: Prisma.TeacherProfileCreateNestedManyWithoutDepartmentInput
-  student?: Prisma.StudentProfileCreateNestedManyWithoutDepartmentInput
+  students?: Prisma.StudentProfileCreateNestedManyWithoutDepartmentInput
   courses?: Prisma.CourseCreateNestedManyWithoutDepartmentInput
 }
 
@@ -276,11 +292,12 @@ export type DepartmentUncheckedCreateInput = {
   name: string
   code: string
   description?: string | null
+  headId?: string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   teachers?: Prisma.TeacherProfileUncheckedCreateNestedManyWithoutDepartmentInput
-  student?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutDepartmentInput
+  students?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutDepartmentInput
   courses?: Prisma.CourseUncheckedCreateNestedManyWithoutDepartmentInput
 }
 
@@ -292,8 +309,9 @@ export type DepartmentUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  head?: Prisma.TeacherProfileUpdateOneWithoutHeadOfDepartmentNestedInput
   teachers?: Prisma.TeacherProfileUpdateManyWithoutDepartmentNestedInput
-  student?: Prisma.StudentProfileUpdateManyWithoutDepartmentNestedInput
+  students?: Prisma.StudentProfileUpdateManyWithoutDepartmentNestedInput
   courses?: Prisma.CourseUpdateManyWithoutDepartmentNestedInput
 }
 
@@ -302,11 +320,12 @@ export type DepartmentUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   teachers?: Prisma.TeacherProfileUncheckedUpdateManyWithoutDepartmentNestedInput
-  student?: Prisma.StudentProfileUncheckedUpdateManyWithoutDepartmentNestedInput
+  students?: Prisma.StudentProfileUncheckedUpdateManyWithoutDepartmentNestedInput
   courses?: Prisma.CourseUncheckedUpdateManyWithoutDepartmentNestedInput
 }
 
@@ -315,6 +334,7 @@ export type DepartmentCreateManyInput = {
   name: string
   code: string
   description?: string | null
+  headId?: string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -335,6 +355,7 @@ export type DepartmentUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -350,6 +371,7 @@ export type DepartmentCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   code?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  headId?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -360,6 +382,7 @@ export type DepartmentMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   code?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  headId?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -370,9 +393,15 @@ export type DepartmentMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   code?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  headId?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type DepartmentNullableScalarRelationFilter = {
+  is?: Prisma.DepartmentWhereInput | null
+  isNot?: Prisma.DepartmentWhereInput | null
 }
 
 export type DepartmentCreateNestedOneWithoutCoursesInput = {
@@ -389,24 +418,46 @@ export type DepartmentUpdateOneRequiredWithoutCoursesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutCoursesInput, Prisma.DepartmentUpdateWithoutCoursesInput>, Prisma.DepartmentUncheckedUpdateWithoutCoursesInput>
 }
 
-export type DepartmentCreateNestedOneWithoutStudentInput = {
-  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutStudentInput, Prisma.DepartmentUncheckedCreateWithoutStudentInput>
-  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutStudentInput
+export type DepartmentCreateNestedOneWithoutStudentsInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutStudentsInput, Prisma.DepartmentUncheckedCreateWithoutStudentsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutStudentsInput
   connect?: Prisma.DepartmentWhereUniqueInput
 }
 
-export type DepartmentUpdateOneRequiredWithoutStudentNestedInput = {
-  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutStudentInput, Prisma.DepartmentUncheckedCreateWithoutStudentInput>
-  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutStudentInput
-  upsert?: Prisma.DepartmentUpsertWithoutStudentInput
+export type DepartmentUpdateOneRequiredWithoutStudentsNestedInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutStudentsInput, Prisma.DepartmentUncheckedCreateWithoutStudentsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutStudentsInput
+  upsert?: Prisma.DepartmentUpsertWithoutStudentsInput
   connect?: Prisma.DepartmentWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutStudentInput, Prisma.DepartmentUpdateWithoutStudentInput>, Prisma.DepartmentUncheckedUpdateWithoutStudentInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutStudentsInput, Prisma.DepartmentUpdateWithoutStudentsInput>, Prisma.DepartmentUncheckedUpdateWithoutStudentsInput>
+}
+
+export type DepartmentCreateNestedOneWithoutHeadInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutHeadInput, Prisma.DepartmentUncheckedCreateWithoutHeadInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutHeadInput
+  connect?: Prisma.DepartmentWhereUniqueInput
 }
 
 export type DepartmentCreateNestedOneWithoutTeachersInput = {
   create?: Prisma.XOR<Prisma.DepartmentCreateWithoutTeachersInput, Prisma.DepartmentUncheckedCreateWithoutTeachersInput>
   connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutTeachersInput
   connect?: Prisma.DepartmentWhereUniqueInput
+}
+
+export type DepartmentUncheckedCreateNestedOneWithoutHeadInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutHeadInput, Prisma.DepartmentUncheckedCreateWithoutHeadInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutHeadInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+}
+
+export type DepartmentUpdateOneWithoutHeadNestedInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutHeadInput, Prisma.DepartmentUncheckedCreateWithoutHeadInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutHeadInput
+  upsert?: Prisma.DepartmentUpsertWithoutHeadInput
+  disconnect?: Prisma.DepartmentWhereInput | boolean
+  delete?: Prisma.DepartmentWhereInput | boolean
+  connect?: Prisma.DepartmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutHeadInput, Prisma.DepartmentUpdateWithoutHeadInput>, Prisma.DepartmentUncheckedUpdateWithoutHeadInput>
 }
 
 export type DepartmentUpdateOneRequiredWithoutTeachersNestedInput = {
@@ -417,6 +468,16 @@ export type DepartmentUpdateOneRequiredWithoutTeachersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutTeachersInput, Prisma.DepartmentUpdateWithoutTeachersInput>, Prisma.DepartmentUncheckedUpdateWithoutTeachersInput>
 }
 
+export type DepartmentUncheckedUpdateOneWithoutHeadNestedInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutHeadInput, Prisma.DepartmentUncheckedCreateWithoutHeadInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutHeadInput
+  upsert?: Prisma.DepartmentUpsertWithoutHeadInput
+  disconnect?: Prisma.DepartmentWhereInput | boolean
+  delete?: Prisma.DepartmentWhereInput | boolean
+  connect?: Prisma.DepartmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutHeadInput, Prisma.DepartmentUpdateWithoutHeadInput>, Prisma.DepartmentUncheckedUpdateWithoutHeadInput>
+}
+
 export type DepartmentCreateWithoutCoursesInput = {
   id?: string
   name: string
@@ -425,8 +486,9 @@ export type DepartmentCreateWithoutCoursesInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  head?: Prisma.TeacherProfileCreateNestedOneWithoutHeadOfDepartmentInput
   teachers?: Prisma.TeacherProfileCreateNestedManyWithoutDepartmentInput
-  student?: Prisma.StudentProfileCreateNestedManyWithoutDepartmentInput
+  students?: Prisma.StudentProfileCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentUncheckedCreateWithoutCoursesInput = {
@@ -434,11 +496,12 @@ export type DepartmentUncheckedCreateWithoutCoursesInput = {
   name: string
   code: string
   description?: string | null
+  headId?: string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   teachers?: Prisma.TeacherProfileUncheckedCreateNestedManyWithoutDepartmentInput
-  student?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutDepartmentInput
+  students?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentCreateOrConnectWithoutCoursesInput = {
@@ -465,8 +528,9 @@ export type DepartmentUpdateWithoutCoursesInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  head?: Prisma.TeacherProfileUpdateOneWithoutHeadOfDepartmentNestedInput
   teachers?: Prisma.TeacherProfileUpdateManyWithoutDepartmentNestedInput
-  student?: Prisma.StudentProfileUpdateManyWithoutDepartmentNestedInput
+  students?: Prisma.StudentProfileUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentUncheckedUpdateWithoutCoursesInput = {
@@ -474,14 +538,83 @@ export type DepartmentUncheckedUpdateWithoutCoursesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   teachers?: Prisma.TeacherProfileUncheckedUpdateManyWithoutDepartmentNestedInput
-  student?: Prisma.StudentProfileUncheckedUpdateManyWithoutDepartmentNestedInput
+  students?: Prisma.StudentProfileUncheckedUpdateManyWithoutDepartmentNestedInput
 }
 
-export type DepartmentCreateWithoutStudentInput = {
+export type DepartmentCreateWithoutStudentsInput = {
+  id?: string
+  name: string
+  code: string
+  description?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  head?: Prisma.TeacherProfileCreateNestedOneWithoutHeadOfDepartmentInput
+  teachers?: Prisma.TeacherProfileCreateNestedManyWithoutDepartmentInput
+  courses?: Prisma.CourseCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentUncheckedCreateWithoutStudentsInput = {
+  id?: string
+  name: string
+  code: string
+  description?: string | null
+  headId?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  teachers?: Prisma.TeacherProfileUncheckedCreateNestedManyWithoutDepartmentInput
+  courses?: Prisma.CourseUncheckedCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentCreateOrConnectWithoutStudentsInput = {
+  where: Prisma.DepartmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutStudentsInput, Prisma.DepartmentUncheckedCreateWithoutStudentsInput>
+}
+
+export type DepartmentUpsertWithoutStudentsInput = {
+  update: Prisma.XOR<Prisma.DepartmentUpdateWithoutStudentsInput, Prisma.DepartmentUncheckedUpdateWithoutStudentsInput>
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutStudentsInput, Prisma.DepartmentUncheckedCreateWithoutStudentsInput>
+  where?: Prisma.DepartmentWhereInput
+}
+
+export type DepartmentUpdateToOneWithWhereWithoutStudentsInput = {
+  where?: Prisma.DepartmentWhereInput
+  data: Prisma.XOR<Prisma.DepartmentUpdateWithoutStudentsInput, Prisma.DepartmentUncheckedUpdateWithoutStudentsInput>
+}
+
+export type DepartmentUpdateWithoutStudentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  head?: Prisma.TeacherProfileUpdateOneWithoutHeadOfDepartmentNestedInput
+  teachers?: Prisma.TeacherProfileUpdateManyWithoutDepartmentNestedInput
+  courses?: Prisma.CourseUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentUncheckedUpdateWithoutStudentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teachers?: Prisma.TeacherProfileUncheckedUpdateManyWithoutDepartmentNestedInput
+  courses?: Prisma.CourseUncheckedUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentCreateWithoutHeadInput = {
   id?: string
   name: string
   code: string
@@ -490,10 +623,11 @@ export type DepartmentCreateWithoutStudentInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   teachers?: Prisma.TeacherProfileCreateNestedManyWithoutDepartmentInput
+  students?: Prisma.StudentProfileCreateNestedManyWithoutDepartmentInput
   courses?: Prisma.CourseCreateNestedManyWithoutDepartmentInput
 }
 
-export type DepartmentUncheckedCreateWithoutStudentInput = {
+export type DepartmentUncheckedCreateWithoutHeadInput = {
   id?: string
   name: string
   code: string
@@ -502,47 +636,13 @@ export type DepartmentUncheckedCreateWithoutStudentInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   teachers?: Prisma.TeacherProfileUncheckedCreateNestedManyWithoutDepartmentInput
+  students?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutDepartmentInput
   courses?: Prisma.CourseUncheckedCreateNestedManyWithoutDepartmentInput
 }
 
-export type DepartmentCreateOrConnectWithoutStudentInput = {
+export type DepartmentCreateOrConnectWithoutHeadInput = {
   where: Prisma.DepartmentWhereUniqueInput
-  create: Prisma.XOR<Prisma.DepartmentCreateWithoutStudentInput, Prisma.DepartmentUncheckedCreateWithoutStudentInput>
-}
-
-export type DepartmentUpsertWithoutStudentInput = {
-  update: Prisma.XOR<Prisma.DepartmentUpdateWithoutStudentInput, Prisma.DepartmentUncheckedUpdateWithoutStudentInput>
-  create: Prisma.XOR<Prisma.DepartmentCreateWithoutStudentInput, Prisma.DepartmentUncheckedCreateWithoutStudentInput>
-  where?: Prisma.DepartmentWhereInput
-}
-
-export type DepartmentUpdateToOneWithWhereWithoutStudentInput = {
-  where?: Prisma.DepartmentWhereInput
-  data: Prisma.XOR<Prisma.DepartmentUpdateWithoutStudentInput, Prisma.DepartmentUncheckedUpdateWithoutStudentInput>
-}
-
-export type DepartmentUpdateWithoutStudentInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teachers?: Prisma.TeacherProfileUpdateManyWithoutDepartmentNestedInput
-  courses?: Prisma.CourseUpdateManyWithoutDepartmentNestedInput
-}
-
-export type DepartmentUncheckedUpdateWithoutStudentInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teachers?: Prisma.TeacherProfileUncheckedUpdateManyWithoutDepartmentNestedInput
-  courses?: Prisma.CourseUncheckedUpdateManyWithoutDepartmentNestedInput
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutHeadInput, Prisma.DepartmentUncheckedCreateWithoutHeadInput>
 }
 
 export type DepartmentCreateWithoutTeachersInput = {
@@ -553,7 +653,8 @@ export type DepartmentCreateWithoutTeachersInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  student?: Prisma.StudentProfileCreateNestedManyWithoutDepartmentInput
+  head?: Prisma.TeacherProfileCreateNestedOneWithoutHeadOfDepartmentInput
+  students?: Prisma.StudentProfileCreateNestedManyWithoutDepartmentInput
   courses?: Prisma.CourseCreateNestedManyWithoutDepartmentInput
 }
 
@@ -562,16 +663,54 @@ export type DepartmentUncheckedCreateWithoutTeachersInput = {
   name: string
   code: string
   description?: string | null
+  headId?: string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  student?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutDepartmentInput
+  students?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutDepartmentInput
   courses?: Prisma.CourseUncheckedCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentCreateOrConnectWithoutTeachersInput = {
   where: Prisma.DepartmentWhereUniqueInput
   create: Prisma.XOR<Prisma.DepartmentCreateWithoutTeachersInput, Prisma.DepartmentUncheckedCreateWithoutTeachersInput>
+}
+
+export type DepartmentUpsertWithoutHeadInput = {
+  update: Prisma.XOR<Prisma.DepartmentUpdateWithoutHeadInput, Prisma.DepartmentUncheckedUpdateWithoutHeadInput>
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutHeadInput, Prisma.DepartmentUncheckedCreateWithoutHeadInput>
+  where?: Prisma.DepartmentWhereInput
+}
+
+export type DepartmentUpdateToOneWithWhereWithoutHeadInput = {
+  where?: Prisma.DepartmentWhereInput
+  data: Prisma.XOR<Prisma.DepartmentUpdateWithoutHeadInput, Prisma.DepartmentUncheckedUpdateWithoutHeadInput>
+}
+
+export type DepartmentUpdateWithoutHeadInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teachers?: Prisma.TeacherProfileUpdateManyWithoutDepartmentNestedInput
+  students?: Prisma.StudentProfileUpdateManyWithoutDepartmentNestedInput
+  courses?: Prisma.CourseUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentUncheckedUpdateWithoutHeadInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teachers?: Prisma.TeacherProfileUncheckedUpdateManyWithoutDepartmentNestedInput
+  students?: Prisma.StudentProfileUncheckedUpdateManyWithoutDepartmentNestedInput
+  courses?: Prisma.CourseUncheckedUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentUpsertWithoutTeachersInput = {
@@ -593,7 +732,8 @@ export type DepartmentUpdateWithoutTeachersInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  student?: Prisma.StudentProfileUpdateManyWithoutDepartmentNestedInput
+  head?: Prisma.TeacherProfileUpdateOneWithoutHeadOfDepartmentNestedInput
+  students?: Prisma.StudentProfileUpdateManyWithoutDepartmentNestedInput
   courses?: Prisma.CourseUpdateManyWithoutDepartmentNestedInput
 }
 
@@ -602,10 +742,11 @@ export type DepartmentUncheckedUpdateWithoutTeachersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  student?: Prisma.StudentProfileUncheckedUpdateManyWithoutDepartmentNestedInput
+  students?: Prisma.StudentProfileUncheckedUpdateManyWithoutDepartmentNestedInput
   courses?: Prisma.CourseUncheckedUpdateManyWithoutDepartmentNestedInput
 }
 
@@ -616,13 +757,13 @@ export type DepartmentUncheckedUpdateWithoutTeachersInput = {
 
 export type DepartmentCountOutputType = {
   teachers: number
-  student: number
+  students: number
   courses: number
 }
 
 export type DepartmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   teachers?: boolean | DepartmentCountOutputTypeCountTeachersArgs
-  student?: boolean | DepartmentCountOutputTypeCountStudentArgs
+  students?: boolean | DepartmentCountOutputTypeCountStudentsArgs
   courses?: boolean | DepartmentCountOutputTypeCountCoursesArgs
 }
 
@@ -646,7 +787,7 @@ export type DepartmentCountOutputTypeCountTeachersArgs<ExtArgs extends runtime.T
 /**
  * DepartmentCountOutputType without action
  */
-export type DepartmentCountOutputTypeCountStudentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type DepartmentCountOutputTypeCountStudentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.StudentProfileWhereInput
 }
 
@@ -663,11 +804,13 @@ export type DepartmentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   name?: boolean
   code?: boolean
   description?: boolean
+  headId?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  head?: boolean | Prisma.Department$headArgs<ExtArgs>
   teachers?: boolean | Prisma.Department$teachersArgs<ExtArgs>
-  student?: boolean | Prisma.Department$studentArgs<ExtArgs>
+  students?: boolean | Prisma.Department$studentsArgs<ExtArgs>
   courses?: boolean | Prisma.Department$coursesArgs<ExtArgs>
   _count?: boolean | Prisma.DepartmentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["department"]>
@@ -677,9 +820,11 @@ export type DepartmentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   name?: boolean
   code?: boolean
   description?: boolean
+  headId?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  head?: boolean | Prisma.Department$headArgs<ExtArgs>
 }, ExtArgs["result"]["department"]>
 
 export type DepartmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -687,9 +832,11 @@ export type DepartmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   name?: boolean
   code?: boolean
   description?: boolean
+  headId?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  head?: boolean | Prisma.Department$headArgs<ExtArgs>
 }, ExtArgs["result"]["department"]>
 
 export type DepartmentSelectScalar = {
@@ -697,26 +844,33 @@ export type DepartmentSelectScalar = {
   name?: boolean
   code?: boolean
   description?: boolean
+  headId?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type DepartmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "code" | "description" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["department"]>
+export type DepartmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "code" | "description" | "headId" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["department"]>
 export type DepartmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  head?: boolean | Prisma.Department$headArgs<ExtArgs>
   teachers?: boolean | Prisma.Department$teachersArgs<ExtArgs>
-  student?: boolean | Prisma.Department$studentArgs<ExtArgs>
+  students?: boolean | Prisma.Department$studentsArgs<ExtArgs>
   courses?: boolean | Prisma.Department$coursesArgs<ExtArgs>
   _count?: boolean | Prisma.DepartmentCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type DepartmentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type DepartmentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type DepartmentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  head?: boolean | Prisma.Department$headArgs<ExtArgs>
+}
+export type DepartmentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  head?: boolean | Prisma.Department$headArgs<ExtArgs>
+}
 
 export type $DepartmentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Department"
   objects: {
+    head: Prisma.$TeacherProfilePayload<ExtArgs> | null
     teachers: Prisma.$TeacherProfilePayload<ExtArgs>[]
-    student: Prisma.$StudentProfilePayload<ExtArgs>[]
+    students: Prisma.$StudentProfilePayload<ExtArgs>[]
     courses: Prisma.$CoursePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -724,6 +878,7 @@ export type $DepartmentPayload<ExtArgs extends runtime.Types.Extensions.Internal
     name: string
     code: string
     description: string | null
+    headId: string | null
     isActive: boolean
     createdAt: Date
     updatedAt: Date
@@ -1121,8 +1276,9 @@ readonly fields: DepartmentFieldRefs;
  */
 export interface Prisma__DepartmentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  head<T extends Prisma.Department$headArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$headArgs<ExtArgs>>): Prisma.Prisma__TeacherProfileClient<runtime.Types.Result.GetResult<Prisma.$TeacherProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   teachers<T extends Prisma.Department$teachersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$teachersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeacherProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  student<T extends Prisma.Department$studentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$studentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  students<T extends Prisma.Department$studentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$studentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   courses<T extends Prisma.Department$coursesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$coursesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CoursePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1157,6 +1313,7 @@ export interface DepartmentFieldRefs {
   readonly name: Prisma.FieldRef<"Department", 'String'>
   readonly code: Prisma.FieldRef<"Department", 'String'>
   readonly description: Prisma.FieldRef<"Department", 'String'>
+  readonly headId: Prisma.FieldRef<"Department", 'String'>
   readonly isActive: Prisma.FieldRef<"Department", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Department", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Department", 'DateTime'>
@@ -1414,6 +1571,10 @@ export type DepartmentCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Exte
    */
   data: Prisma.DepartmentCreateManyInput | Prisma.DepartmentCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DepartmentIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1484,6 +1645,10 @@ export type DepartmentUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Exte
    * Limit how many Departments to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DepartmentIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1553,6 +1718,25 @@ export type DepartmentDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
 }
 
 /**
+ * Department.head
+ */
+export type Department$headArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TeacherProfile
+   */
+  select?: Prisma.TeacherProfileSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TeacherProfile
+   */
+  omit?: Prisma.TeacherProfileOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TeacherProfileInclude<ExtArgs> | null
+  where?: Prisma.TeacherProfileWhereInput
+}
+
+/**
  * Department.teachers
  */
 export type Department$teachersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1577,9 +1761,9 @@ export type Department$teachersArgs<ExtArgs extends runtime.Types.Extensions.Int
 }
 
 /**
- * Department.student
+ * Department.students
  */
-export type Department$studentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Department$studentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the StudentProfile
    */

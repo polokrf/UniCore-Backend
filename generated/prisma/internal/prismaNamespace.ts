@@ -404,6 +404,7 @@ export const ModelName = {
   Department: 'Department',
   Enrollment: 'Enrollment',
   Payment: 'Payment',
+  PaymentAttempt: 'PaymentAttempt',
   Result: 'Result',
   Semester: 'Semester',
   StudentProfile: 'StudentProfile',
@@ -424,7 +425,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "unicoreEmbedding" | "classRoutine" | "course" | "courseOffering" | "department" | "enrollment" | "payment" | "result" | "semester" | "studentProfile" | "teacherProfile" | "user"
+    modelProps: "unicoreEmbedding" | "classRoutine" | "course" | "courseOffering" | "department" | "enrollment" | "payment" | "paymentAttempt" | "result" | "semester" | "studentProfile" | "teacherProfile" | "user"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -930,6 +931,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    PaymentAttempt: {
+      payload: Prisma.$PaymentAttemptPayload<ExtArgs>
+      fields: Prisma.PaymentAttemptFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PaymentAttemptFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentAttemptPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PaymentAttemptFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentAttemptPayload>
+        }
+        findFirst: {
+          args: Prisma.PaymentAttemptFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentAttemptPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PaymentAttemptFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentAttemptPayload>
+        }
+        findMany: {
+          args: Prisma.PaymentAttemptFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentAttemptPayload>[]
+        }
+        create: {
+          args: Prisma.PaymentAttemptCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentAttemptPayload>
+        }
+        createMany: {
+          args: Prisma.PaymentAttemptCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PaymentAttemptCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentAttemptPayload>[]
+        }
+        delete: {
+          args: Prisma.PaymentAttemptDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentAttemptPayload>
+        }
+        update: {
+          args: Prisma.PaymentAttemptUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentAttemptPayload>
+        }
+        deleteMany: {
+          args: Prisma.PaymentAttemptDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PaymentAttemptUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PaymentAttemptUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentAttemptPayload>[]
+        }
+        upsert: {
+          args: Prisma.PaymentAttemptUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaymentAttemptPayload>
+        }
+        aggregate: {
+          args: Prisma.PaymentAttemptAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePaymentAttempt>
+        }
+        groupBy: {
+          args: Prisma.PaymentAttemptGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PaymentAttemptGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PaymentAttemptCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PaymentAttemptCountAggregateOutputType> | number
+        }
+      }
+    }
     Result: {
       payload: Prisma.$ResultPayload<ExtArgs>
       fields: Prisma.ResultFieldRefs
@@ -1399,6 +1474,7 @@ export const DepartmentScalarFieldEnum = {
   name: 'name',
   code: 'code',
   description: 'description',
+  headId: 'headId',
   isActive: 'isActive',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1440,12 +1516,35 @@ export const PaymentScalarFieldEnum = {
 export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeof PaymentScalarFieldEnum]
 
 
+export const PaymentAttemptScalarFieldEnum = {
+  id: 'id',
+  enrollmentId: 'enrollmentId',
+  paymentId: 'paymentId',
+  attemptNumber: 'attemptNumber',
+  merchantInvoiceNumber: 'merchantInvoiceNumber',
+  bkashPaymentId: 'bkashPaymentId',
+  callbackToken: 'callbackToken',
+  activeEnrollmentId: 'activeEnrollmentId',
+  status: 'status',
+  amount: 'amount',
+  currency: 'currency',
+  payerReference: 'payerReference',
+  gatewayResponse: 'gatewayResponse',
+  resolution: 'resolution',
+  lastQueryAt: 'lastQueryAt',
+  resolvedAt: 'resolvedAt',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PaymentAttemptScalarFieldEnum = (typeof PaymentAttemptScalarFieldEnum)[keyof typeof PaymentAttemptScalarFieldEnum]
+
+
 export const ResultScalarFieldEnum = {
   id: 'id',
   enrollmentId: 'enrollmentId',
   marks: 'marks',
-  grade: 'grade',
-  gradePoint: 'gradePoint',
   published: 'published',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1456,11 +1555,12 @@ export type ResultScalarFieldEnum = (typeof ResultScalarFieldEnum)[keyof typeof 
 
 export const SemesterScalarFieldEnum = {
   id: 'id',
-  name: 'name',
+  term: 'term',
   year: 'year',
   startDate: 'startDate',
   endDate: 'endDate',
-  isActive: 'isActive',
+  isCurrent: 'isCurrent',
+  enrollmentOpen: 'enrollmentOpen',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1480,7 +1580,7 @@ export const StudentProfileScalarFieldEnum = {
   gender: 'gender',
   address: 'address',
   status: 'status',
-  isActive: 'isActive',
+  rejectionReason: 'rejectionReason',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1501,7 +1601,6 @@ export const TeacherProfileScalarFieldEnum = {
   bio: 'bio',
   status: 'status',
   rejectionReason: 'rejectionReason',
-  isActive: 'isActive',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1511,7 +1610,7 @@ export type TeacherProfileScalarFieldEnum = (typeof TeacherProfileScalarFieldEnu
 
 export const UserScalarFieldEnum = {
   id: 'id',
-  firstName: 'firstName',
+  name: 'name',
   email: 'email',
   password: 'password',
   image: 'image',
@@ -1721,44 +1820,69 @@ export type ListEnumPaymentGatewayFieldRefInput<$PrismaModel> = FieldRefInputTyp
 
 
 /**
- * Reference to a field of type 'Grade'
+ * Reference to a field of type 'PaymentAttemptStatus'
  */
-export type EnumGradeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Grade'>
+export type EnumPaymentAttemptStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentAttemptStatus'>
+
+
+/**
+ * Reference to a field of type 'PaymentAttemptStatus[]'
+ */
+export type ListEnumPaymentAttemptStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentAttemptStatus[]'>
+
+
+/**
+ * Reference to a field of type 'PaymentAttemptResolution'
+ */
+export type EnumPaymentAttemptResolutionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentAttemptResolution'>
+
+
+/**
+ * Reference to a field of type 'PaymentAttemptResolution[]'
+ */
+export type ListEnumPaymentAttemptResolutionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentAttemptResolution[]'>
+
+
+
+/**
+ * Reference to a field of type 'SemesterTerm'
+ */
+export type EnumSemesterTermFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SemesterTerm'>
     
 
 
 /**
- * Reference to a field of type 'Grade[]'
+ * Reference to a field of type 'SemesterTerm[]'
  */
-export type ListEnumGradeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Grade[]'>
+export type ListEnumSemesterTermFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SemesterTerm[]'>
     
 
 
 /**
- * Reference to a field of type 'StudentStatus'
+ * Reference to a field of type 'Gender'
  */
-export type EnumStudentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StudentStatus'>
+export type EnumGenderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Gender'>
     
 
 
 /**
- * Reference to a field of type 'StudentStatus[]'
+ * Reference to a field of type 'Gender[]'
  */
-export type ListEnumStudentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StudentStatus[]'>
+export type ListEnumGenderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Gender[]'>
     
 
 
 /**
- * Reference to a field of type 'TeacherStatus'
+ * Reference to a field of type 'ProfileStatus'
  */
-export type EnumTeacherStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TeacherStatus'>
+export type EnumProfileStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProfileStatus'>
     
 
 
 /**
- * Reference to a field of type 'TeacherStatus[]'
+ * Reference to a field of type 'ProfileStatus[]'
  */
-export type ListEnumTeacherStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TeacherStatus[]'>
+export type ListEnumProfileStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProfileStatus[]'>
     
 
 
@@ -1933,6 +2057,7 @@ export type GlobalOmitConfig = {
   department?: Prisma.DepartmentOmit
   enrollment?: Prisma.EnrollmentOmit
   payment?: Prisma.PaymentOmit
+  paymentAttempt?: Prisma.PaymentAttemptOmit
   result?: Prisma.ResultOmit
   semester?: Prisma.SemesterOmit
   studentProfile?: Prisma.StudentProfileOmit

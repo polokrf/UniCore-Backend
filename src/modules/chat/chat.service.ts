@@ -2,7 +2,7 @@ import { AIMessage, HumanMessage } from "@langchain/core/messages";
 import redisClient from "../../lib/redis";
 
 import {ChatPromptTemplate, MessagesPlaceholder} from "@langchain/core/prompts"
-import { CHAT_QUESTION_PROMPT, CHAT_SYSTEM_PROMPT } from "./chat.promt";
+import { CHAT_CONDENSE_PROMPT, CHAT_SYSTEM_PROMPT } from "./chat.promt";
 import { chatModal } from "../../lib/llm";
 import { StringOutputParser } from "@langchain/core/output_parsers";
 import { vectorStore } from "../../lib/vectoreStore";
@@ -16,13 +16,37 @@ const TOP_K_COURSES=4;
 const MAX_HISTORY_MESSAGE =10;
 const  HISTORY_TTL_SECONDS =60*60;
 
+// The store is configured with cosine distance (lower is better). Keep a
+// generous ceiling so clearly unrelated documents are filtered out without
+// discarding reasonable matches.
+const MAX_COSINE_DISTANCE = 0.75;
+// If the store is switched to normalized similarity scores, higher is better.
+const MIN_SIMILARITY_SCORE = 0.25;
+
 type TStoreMessage =  { role: 'human' | 'ai', content:string }
 
 const historyKey = (sessionId:string)=> `chat:session : ${sessionId}`
 
+const isStoreMessage = (value: unknown): value is TStoreMessage => {
+  if (typeof value !== 'object' || value === null) return false;
+  const message = value as Record<string, unknown>;
+  return (
+    (message.role === 'human' || message.role === 'ai') &&
+    typeof message.content === 'string'
+  );
+}
+
 const getHistory = async(sessionId:string):Promise<TStoreMessage[]> =>{
   const raw = await redisClient.get(historyKey(sessionId))
-  return raw ? JSON.parse(raw) as TStoreMessage[] : []
+  if (!raw) return []
+
+  try {
+    const parsed: unknown = JSON.parse(raw)
+    if (!Array.isArray(parsed)) return []
+    return parsed.filter(isStoreMessage)
+  } catch {
+    return []
+  }
 }
 
 
@@ -40,9 +64,13 @@ const toLangChainMessages = (history: TStoreMessage[]) => {
       : new AIMessage(message.content),
   );
 };
+const formatHistoryForCondense = (history: TStoreMessage[]): string =>
+  history
+    .map(message => `${message.role === 'human' ? 'User' : 'Assistant'}: ${message.content}`)
+    .join('\n');
+
 const condenseQuestionChain = ChatPromptTemplate.fromMessages([
-  ['system', CHAT_QUESTION_PROMPT],
-  new MessagesPlaceholder('history'),
+  ['system', CHAT_CONDENSE_PROMPT],
   ['human', '{question}'],
 ])
   .pipe(chatModal)
@@ -74,9 +102,21 @@ const answerChain = ChatPromptTemplate.fromMessages([
       TOP_K_COURSES,
     );
 
-    return results.map(
-      ([document]) => document.metadata.courseOfferingId as string,
-    );
+    const usesSimilarityScore = vectorStore.scoreNormalization === 'similarity';
+
+    return results
+      .filter(([, score]) => {
+        if (typeof score !== 'number' || !Number.isFinite(score)) {
+          // Store did not expose a usable score; keep the document.
+          return true;
+        }
+        return usesSimilarityScore
+          ? score >= MIN_SIMILARITY_SCORE
+          : score <= MAX_COSINE_DISTANCE;
+      })
+      .map(([document]) => document.metadata?.courseOfferingId)
+      .filter((id): id is string => typeof id === 'string' && id.trim().length > 0)
+      .map(id => id.trim());
   };
 
 
@@ -102,7 +142,7 @@ const getCourseOfferingWithTeacherAndCourse = async (courseIds: string[]) => {
       section: true,
       semester: {
         select:{
-          name:true,
+          term:true,
           startDate:true,
           endDate:true,
           year:true
@@ -112,12 +152,11 @@ const getCourseOfferingWithTeacherAndCourse = async (courseIds: string[]) => {
         select:{
           specialization:true,
           qualification:true,
-          phone:true,
           bio:true,
 
           user:{
             select:{
-              firstName:true
+              name:true
             }
           }
         }
@@ -171,10 +210,10 @@ const buildContext = (courses: TChatCourse[]) => {
     Section: ${course.section}
     Capacity: ${course.capacity}
 
-    Semester: ${course.semester.name}
+    Semester: ${course.semester.term}
     Semester Year: ${course.semester.year}
 
-    Teacher Name: ${course.teacher?.user.firstName ?? 'Not Assigned'}
+    Teacher Name: ${course.teacher?.user.name ?? 'Not Assigned'}
     Teacher Qualification: ${course.teacher?.qualification ?? 'N/A'}
     Teacher Specialization: ${course.teacher?.specialization ?? 'N/A'}
     Teacher Bio: ${course.teacher?.bio ?? 'N/A'}
@@ -191,7 +230,7 @@ const sendMessage = async(payload:ISendChatMessagePayload):Promise<IChatResponse
 
  try {
   const searchQuery = history.length ? await condenseQuestionChain.invoke({
-    history: historyMessages,
+    history: formatHistoryForCondense(history),
     question : payload.message
   }): payload.message;
 

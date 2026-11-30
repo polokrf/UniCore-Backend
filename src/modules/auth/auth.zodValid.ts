@@ -1,7 +1,7 @@
 import * as z from 'zod'
 
 export const registerPayload = z.object({
-  firstName: z.string('not a string'),
+  name: z.string('not a string'),
   email: z.email('plz only provide email'),
   password: z.string().min(6, 'plz provide 6 digit pin number')
   

@@ -10,7 +10,7 @@ interface IResponse {
 }
 
 const response = (res:Response, data:IResponse) => {
-  res.json({
+  res.status(data.status).json({
     ...data
     
   })

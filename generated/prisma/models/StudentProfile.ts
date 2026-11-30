@@ -45,10 +45,10 @@ export type StudentProfileMinAggregateOutputType = {
   semester: number | null
   phone: string | null
   dateOfBirth: Date | null
-  gender: string | null
+  gender: $Enums.Gender | null
   address: string | null
-  status: $Enums.StudentStatus | null
-  isActive: boolean | null
+  status: $Enums.ProfileStatus | null
+  rejectionReason: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -62,10 +62,10 @@ export type StudentProfileMaxAggregateOutputType = {
   semester: number | null
   phone: string | null
   dateOfBirth: Date | null
-  gender: string | null
+  gender: $Enums.Gender | null
   address: string | null
-  status: $Enums.StudentStatus | null
-  isActive: boolean | null
+  status: $Enums.ProfileStatus | null
+  rejectionReason: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -82,7 +82,7 @@ export type StudentProfileCountAggregateOutputType = {
   gender: number
   address: number
   status: number
-  isActive: number
+  rejectionReason: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -111,7 +111,7 @@ export type StudentProfileMinAggregateInputType = {
   gender?: true
   address?: true
   status?: true
-  isActive?: true
+  rejectionReason?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -128,7 +128,7 @@ export type StudentProfileMaxAggregateInputType = {
   gender?: true
   address?: true
   status?: true
-  isActive?: true
+  rejectionReason?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -145,7 +145,7 @@ export type StudentProfileCountAggregateInputType = {
   gender?: true
   address?: true
   status?: true
-  isActive?: true
+  rejectionReason?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -246,10 +246,10 @@ export type StudentProfileGroupByOutputType = {
   semester: number | null
   phone: string | null
   dateOfBirth: Date | null
-  gender: string | null
+  gender: $Enums.Gender | null
   address: string | null
-  status: $Enums.StudentStatus
-  isActive: boolean
+  status: $Enums.ProfileStatus
+  rejectionReason: string | null
   createdAt: Date
   updatedAt: Date
   _count: StudentProfileCountAggregateOutputType | null
@@ -286,10 +286,10 @@ export type StudentProfileWhereInput = {
   semester?: Prisma.IntNullableFilter<"StudentProfile"> | number | null
   phone?: Prisma.StringNullableFilter<"StudentProfile"> | string | null
   dateOfBirth?: Prisma.DateTimeNullableFilter<"StudentProfile"> | Date | string | null
-  gender?: Prisma.StringNullableFilter<"StudentProfile"> | string | null
+  gender?: Prisma.EnumGenderNullableFilter<"StudentProfile"> | $Enums.Gender | null
   address?: Prisma.StringNullableFilter<"StudentProfile"> | string | null
-  status?: Prisma.EnumStudentStatusFilter<"StudentProfile"> | $Enums.StudentStatus
-  isActive?: Prisma.BoolFilter<"StudentProfile"> | boolean
+  status?: Prisma.EnumProfileStatusFilter<"StudentProfile"> | $Enums.ProfileStatus
+  rejectionReason?: Prisma.StringNullableFilter<"StudentProfile"> | string | null
   createdAt?: Prisma.DateTimeFilter<"StudentProfile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"StudentProfile"> | Date | string
   enrollments?: Prisma.EnrollmentListRelationFilter
@@ -309,7 +309,7 @@ export type StudentProfileOrderByWithRelationInput = {
   gender?: Prisma.SortOrderInput | Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
-  isActive?: Prisma.SortOrder
+  rejectionReason?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   enrollments?: Prisma.EnrollmentOrderByRelationAggregateInput
@@ -329,10 +329,10 @@ export type StudentProfileWhereUniqueInput = Prisma.AtLeast<{
   semester?: Prisma.IntNullableFilter<"StudentProfile"> | number | null
   phone?: Prisma.StringNullableFilter<"StudentProfile"> | string | null
   dateOfBirth?: Prisma.DateTimeNullableFilter<"StudentProfile"> | Date | string | null
-  gender?: Prisma.StringNullableFilter<"StudentProfile"> | string | null
+  gender?: Prisma.EnumGenderNullableFilter<"StudentProfile"> | $Enums.Gender | null
   address?: Prisma.StringNullableFilter<"StudentProfile"> | string | null
-  status?: Prisma.EnumStudentStatusFilter<"StudentProfile"> | $Enums.StudentStatus
-  isActive?: Prisma.BoolFilter<"StudentProfile"> | boolean
+  status?: Prisma.EnumProfileStatusFilter<"StudentProfile"> | $Enums.ProfileStatus
+  rejectionReason?: Prisma.StringNullableFilter<"StudentProfile"> | string | null
   createdAt?: Prisma.DateTimeFilter<"StudentProfile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"StudentProfile"> | Date | string
   enrollments?: Prisma.EnrollmentListRelationFilter
@@ -352,7 +352,7 @@ export type StudentProfileOrderByWithAggregationInput = {
   gender?: Prisma.SortOrderInput | Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
-  isActive?: Prisma.SortOrder
+  rejectionReason?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.StudentProfileCountOrderByAggregateInput
@@ -374,10 +374,10 @@ export type StudentProfileScalarWhereWithAggregatesInput = {
   semester?: Prisma.IntNullableWithAggregatesFilter<"StudentProfile"> | number | null
   phone?: Prisma.StringNullableWithAggregatesFilter<"StudentProfile"> | string | null
   dateOfBirth?: Prisma.DateTimeNullableWithAggregatesFilter<"StudentProfile"> | Date | string | null
-  gender?: Prisma.StringNullableWithAggregatesFilter<"StudentProfile"> | string | null
+  gender?: Prisma.EnumGenderNullableWithAggregatesFilter<"StudentProfile"> | $Enums.Gender | null
   address?: Prisma.StringNullableWithAggregatesFilter<"StudentProfile"> | string | null
-  status?: Prisma.EnumStudentStatusWithAggregatesFilter<"StudentProfile"> | $Enums.StudentStatus
-  isActive?: Prisma.BoolWithAggregatesFilter<"StudentProfile"> | boolean
+  status?: Prisma.EnumProfileStatusWithAggregatesFilter<"StudentProfile"> | $Enums.ProfileStatus
+  rejectionReason?: Prisma.StringNullableWithAggregatesFilter<"StudentProfile"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"StudentProfile"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"StudentProfile"> | Date | string
 }
@@ -389,15 +389,15 @@ export type StudentProfileCreateInput = {
   semester?: number | null
   phone?: string | null
   dateOfBirth?: Date | string | null
-  gender?: string | null
+  gender?: $Enums.Gender | null
   address?: string | null
-  status?: $Enums.StudentStatus
-  isActive?: boolean
+  status?: $Enums.ProfileStatus
+  rejectionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutStudentInput
   user: Prisma.UserCreateNestedOneWithoutStudentProfileInput
-  department: Prisma.DepartmentCreateNestedOneWithoutStudentInput
+  department: Prisma.DepartmentCreateNestedOneWithoutStudentsInput
 }
 
 export type StudentProfileUncheckedCreateInput = {
@@ -409,10 +409,10 @@ export type StudentProfileUncheckedCreateInput = {
   semester?: number | null
   phone?: string | null
   dateOfBirth?: Date | string | null
-  gender?: string | null
+  gender?: $Enums.Gender | null
   address?: string | null
-  status?: $Enums.StudentStatus
-  isActive?: boolean
+  status?: $Enums.ProfileStatus
+  rejectionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutStudentInput
@@ -425,15 +425,15 @@ export type StudentProfileUpdateInput = {
   semester?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumStudentStatusFieldUpdateOperationsInput | $Enums.StudentStatus
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumProfileStatusFieldUpdateOperationsInput | $Enums.ProfileStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   enrollments?: Prisma.EnrollmentUpdateManyWithoutStudentNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutStudentProfileNestedInput
-  department?: Prisma.DepartmentUpdateOneRequiredWithoutStudentNestedInput
+  department?: Prisma.DepartmentUpdateOneRequiredWithoutStudentsNestedInput
 }
 
 export type StudentProfileUncheckedUpdateInput = {
@@ -445,10 +445,10 @@ export type StudentProfileUncheckedUpdateInput = {
   semester?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumStudentStatusFieldUpdateOperationsInput | $Enums.StudentStatus
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumProfileStatusFieldUpdateOperationsInput | $Enums.ProfileStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
@@ -463,10 +463,10 @@ export type StudentProfileCreateManyInput = {
   semester?: number | null
   phone?: string | null
   dateOfBirth?: Date | string | null
-  gender?: string | null
+  gender?: $Enums.Gender | null
   address?: string | null
-  status?: $Enums.StudentStatus
-  isActive?: boolean
+  status?: $Enums.ProfileStatus
+  rejectionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -478,10 +478,10 @@ export type StudentProfileUpdateManyMutationInput = {
   semester?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumStudentStatusFieldUpdateOperationsInput | $Enums.StudentStatus
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumProfileStatusFieldUpdateOperationsInput | $Enums.ProfileStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -495,10 +495,10 @@ export type StudentProfileUncheckedUpdateManyInput = {
   semester?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumStudentStatusFieldUpdateOperationsInput | $Enums.StudentStatus
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumProfileStatusFieldUpdateOperationsInput | $Enums.ProfileStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -530,7 +530,7 @@ export type StudentProfileCountOrderByAggregateInput = {
   gender?: Prisma.SortOrder
   address?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  isActive?: Prisma.SortOrder
+  rejectionReason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -552,7 +552,7 @@ export type StudentProfileMaxOrderByAggregateInput = {
   gender?: Prisma.SortOrder
   address?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  isActive?: Prisma.SortOrder
+  rejectionReason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -569,7 +569,7 @@ export type StudentProfileMinOrderByAggregateInput = {
   gender?: Prisma.SortOrder
   address?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  isActive?: Prisma.SortOrder
+  rejectionReason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -640,8 +640,12 @@ export type StudentProfileUpdateOneRequiredWithoutEnrollmentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.StudentProfileUpdateToOneWithWhereWithoutEnrollmentsInput, Prisma.StudentProfileUpdateWithoutEnrollmentsInput>, Prisma.StudentProfileUncheckedUpdateWithoutEnrollmentsInput>
 }
 
-export type EnumStudentStatusFieldUpdateOperationsInput = {
-  set?: $Enums.StudentStatus
+export type NullableEnumGenderFieldUpdateOperationsInput = {
+  set?: $Enums.Gender | null
+}
+
+export type EnumProfileStatusFieldUpdateOperationsInput = {
+  set?: $Enums.ProfileStatus
 }
 
 export type StudentProfileCreateNestedOneWithoutUserInput = {
@@ -683,10 +687,10 @@ export type StudentProfileCreateWithoutDepartmentInput = {
   semester?: number | null
   phone?: string | null
   dateOfBirth?: Date | string | null
-  gender?: string | null
+  gender?: $Enums.Gender | null
   address?: string | null
-  status?: $Enums.StudentStatus
-  isActive?: boolean
+  status?: $Enums.ProfileStatus
+  rejectionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutStudentInput
@@ -701,10 +705,10 @@ export type StudentProfileUncheckedCreateWithoutDepartmentInput = {
   semester?: number | null
   phone?: string | null
   dateOfBirth?: Date | string | null
-  gender?: string | null
+  gender?: $Enums.Gender | null
   address?: string | null
-  status?: $Enums.StudentStatus
-  isActive?: boolean
+  status?: $Enums.ProfileStatus
+  rejectionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutStudentInput
@@ -748,10 +752,10 @@ export type StudentProfileScalarWhereInput = {
   semester?: Prisma.IntNullableFilter<"StudentProfile"> | number | null
   phone?: Prisma.StringNullableFilter<"StudentProfile"> | string | null
   dateOfBirth?: Prisma.DateTimeNullableFilter<"StudentProfile"> | Date | string | null
-  gender?: Prisma.StringNullableFilter<"StudentProfile"> | string | null
+  gender?: Prisma.EnumGenderNullableFilter<"StudentProfile"> | $Enums.Gender | null
   address?: Prisma.StringNullableFilter<"StudentProfile"> | string | null
-  status?: Prisma.EnumStudentStatusFilter<"StudentProfile"> | $Enums.StudentStatus
-  isActive?: Prisma.BoolFilter<"StudentProfile"> | boolean
+  status?: Prisma.EnumProfileStatusFilter<"StudentProfile"> | $Enums.ProfileStatus
+  rejectionReason?: Prisma.StringNullableFilter<"StudentProfile"> | string | null
   createdAt?: Prisma.DateTimeFilter<"StudentProfile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"StudentProfile"> | Date | string
 }
@@ -763,14 +767,14 @@ export type StudentProfileCreateWithoutEnrollmentsInput = {
   semester?: number | null
   phone?: string | null
   dateOfBirth?: Date | string | null
-  gender?: string | null
+  gender?: $Enums.Gender | null
   address?: string | null
-  status?: $Enums.StudentStatus
-  isActive?: boolean
+  status?: $Enums.ProfileStatus
+  rejectionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutStudentProfileInput
-  department: Prisma.DepartmentCreateNestedOneWithoutStudentInput
+  department: Prisma.DepartmentCreateNestedOneWithoutStudentsInput
 }
 
 export type StudentProfileUncheckedCreateWithoutEnrollmentsInput = {
@@ -782,10 +786,10 @@ export type StudentProfileUncheckedCreateWithoutEnrollmentsInput = {
   semester?: number | null
   phone?: string | null
   dateOfBirth?: Date | string | null
-  gender?: string | null
+  gender?: $Enums.Gender | null
   address?: string | null
-  status?: $Enums.StudentStatus
-  isActive?: boolean
+  status?: $Enums.ProfileStatus
+  rejectionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -813,14 +817,14 @@ export type StudentProfileUpdateWithoutEnrollmentsInput = {
   semester?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumStudentStatusFieldUpdateOperationsInput | $Enums.StudentStatus
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumProfileStatusFieldUpdateOperationsInput | $Enums.ProfileStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutStudentProfileNestedInput
-  department?: Prisma.DepartmentUpdateOneRequiredWithoutStudentNestedInput
+  department?: Prisma.DepartmentUpdateOneRequiredWithoutStudentsNestedInput
 }
 
 export type StudentProfileUncheckedUpdateWithoutEnrollmentsInput = {
@@ -832,10 +836,10 @@ export type StudentProfileUncheckedUpdateWithoutEnrollmentsInput = {
   semester?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumStudentStatusFieldUpdateOperationsInput | $Enums.StudentStatus
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumProfileStatusFieldUpdateOperationsInput | $Enums.ProfileStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -847,14 +851,14 @@ export type StudentProfileCreateWithoutUserInput = {
   semester?: number | null
   phone?: string | null
   dateOfBirth?: Date | string | null
-  gender?: string | null
+  gender?: $Enums.Gender | null
   address?: string | null
-  status?: $Enums.StudentStatus
-  isActive?: boolean
+  status?: $Enums.ProfileStatus
+  rejectionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutStudentInput
-  department: Prisma.DepartmentCreateNestedOneWithoutStudentInput
+  department: Prisma.DepartmentCreateNestedOneWithoutStudentsInput
 }
 
 export type StudentProfileUncheckedCreateWithoutUserInput = {
@@ -865,10 +869,10 @@ export type StudentProfileUncheckedCreateWithoutUserInput = {
   semester?: number | null
   phone?: string | null
   dateOfBirth?: Date | string | null
-  gender?: string | null
+  gender?: $Enums.Gender | null
   address?: string | null
-  status?: $Enums.StudentStatus
-  isActive?: boolean
+  status?: $Enums.ProfileStatus
+  rejectionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutStudentInput
@@ -897,14 +901,14 @@ export type StudentProfileUpdateWithoutUserInput = {
   semester?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumStudentStatusFieldUpdateOperationsInput | $Enums.StudentStatus
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumProfileStatusFieldUpdateOperationsInput | $Enums.ProfileStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   enrollments?: Prisma.EnrollmentUpdateManyWithoutStudentNestedInput
-  department?: Prisma.DepartmentUpdateOneRequiredWithoutStudentNestedInput
+  department?: Prisma.DepartmentUpdateOneRequiredWithoutStudentsNestedInput
 }
 
 export type StudentProfileUncheckedUpdateWithoutUserInput = {
@@ -915,10 +919,10 @@ export type StudentProfileUncheckedUpdateWithoutUserInput = {
   semester?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumStudentStatusFieldUpdateOperationsInput | $Enums.StudentStatus
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumProfileStatusFieldUpdateOperationsInput | $Enums.ProfileStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
@@ -932,10 +936,10 @@ export type StudentProfileCreateManyDepartmentInput = {
   semester?: number | null
   phone?: string | null
   dateOfBirth?: Date | string | null
-  gender?: string | null
+  gender?: $Enums.Gender | null
   address?: string | null
-  status?: $Enums.StudentStatus
-  isActive?: boolean
+  status?: $Enums.ProfileStatus
+  rejectionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -947,10 +951,10 @@ export type StudentProfileUpdateWithoutDepartmentInput = {
   semester?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumStudentStatusFieldUpdateOperationsInput | $Enums.StudentStatus
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumProfileStatusFieldUpdateOperationsInput | $Enums.ProfileStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   enrollments?: Prisma.EnrollmentUpdateManyWithoutStudentNestedInput
@@ -965,10 +969,10 @@ export type StudentProfileUncheckedUpdateWithoutDepartmentInput = {
   semester?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumStudentStatusFieldUpdateOperationsInput | $Enums.StudentStatus
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumProfileStatusFieldUpdateOperationsInput | $Enums.ProfileStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
@@ -982,10 +986,10 @@ export type StudentProfileUncheckedUpdateManyWithoutDepartmentInput = {
   semester?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumStudentStatusFieldUpdateOperationsInput | $Enums.StudentStatus
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumProfileStatusFieldUpdateOperationsInput | $Enums.ProfileStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1033,7 +1037,7 @@ export type StudentProfileSelect<ExtArgs extends runtime.Types.Extensions.Intern
   gender?: boolean
   address?: boolean
   status?: boolean
-  isActive?: boolean
+  rejectionReason?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   enrollments?: boolean | Prisma.StudentProfile$enrollmentsArgs<ExtArgs>
@@ -1054,7 +1058,7 @@ export type StudentProfileSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   gender?: boolean
   address?: boolean
   status?: boolean
-  isActive?: boolean
+  rejectionReason?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1073,7 +1077,7 @@ export type StudentProfileSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   gender?: boolean
   address?: boolean
   status?: boolean
-  isActive?: boolean
+  rejectionReason?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1092,12 +1096,12 @@ export type StudentProfileSelectScalar = {
   gender?: boolean
   address?: boolean
   status?: boolean
-  isActive?: boolean
+  rejectionReason?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type StudentProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "departmentId" | "studentId" | "batch" | "semester" | "phone" | "dateOfBirth" | "gender" | "address" | "status" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["studentProfile"]>
+export type StudentProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "departmentId" | "studentId" | "batch" | "semester" | "phone" | "dateOfBirth" | "gender" | "address" | "status" | "rejectionReason" | "createdAt" | "updatedAt", ExtArgs["result"]["studentProfile"]>
 export type StudentProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   enrollments?: boolean | Prisma.StudentProfile$enrollmentsArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1129,10 +1133,10 @@ export type $StudentProfilePayload<ExtArgs extends runtime.Types.Extensions.Inte
     semester: number | null
     phone: string | null
     dateOfBirth: Date | null
-    gender: string | null
+    gender: $Enums.Gender | null
     address: string | null
-    status: $Enums.StudentStatus
-    isActive: boolean
+    status: $Enums.ProfileStatus
+    rejectionReason: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["studentProfile"]>
@@ -1569,10 +1573,10 @@ export interface StudentProfileFieldRefs {
   readonly semester: Prisma.FieldRef<"StudentProfile", 'Int'>
   readonly phone: Prisma.FieldRef<"StudentProfile", 'String'>
   readonly dateOfBirth: Prisma.FieldRef<"StudentProfile", 'DateTime'>
-  readonly gender: Prisma.FieldRef<"StudentProfile", 'String'>
+  readonly gender: Prisma.FieldRef<"StudentProfile", 'Gender'>
   readonly address: Prisma.FieldRef<"StudentProfile", 'String'>
-  readonly status: Prisma.FieldRef<"StudentProfile", 'StudentStatus'>
-  readonly isActive: Prisma.FieldRef<"StudentProfile", 'Boolean'>
+  readonly status: Prisma.FieldRef<"StudentProfile", 'ProfileStatus'>
+  readonly rejectionReason: Prisma.FieldRef<"StudentProfile", 'String'>
   readonly createdAt: Prisma.FieldRef<"StudentProfile", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"StudentProfile", 'DateTime'>
 }

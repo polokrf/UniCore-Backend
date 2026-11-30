@@ -4,7 +4,7 @@ export const createStudentProfile = z.object({
   batch: z.int('give batch year'),
   phone: z.string('give string number 01700000000'),
   dateOfBirth: z.string('give string date'),
-  gender: z.string('give string gender like male'),
+  gender: z.enum(['MALE', 'FEMALE', 'OTHER']),
   address: z.string('give me string address like Naogaon, Bangladesh'),
 });
 

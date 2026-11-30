@@ -2,8 +2,10 @@ import { NextFunction, Request, Response } from 'express';
 import catchAsync from '../../utils/catchAsync';
 
 import response from '../../utils/clientResponse';
+import { AppError } from '../../utils/AppError';
 import { courseOfferingService } from './courseOffering.service';
 import { RequestUser } from '../../middleWear/auth';
+import { listOfferings } from './courseOffering.zod.valid';
 
 const createCourseOffering = catchAsync(
   async (req: Request, res: Response, next: NextFunction) => {
@@ -20,7 +22,15 @@ const createCourseOffering = catchAsync(
 
 const getAllCourseOffering = catchAsync(
   async (req: Request, res: Response, next: NextFunction) => {
-    const result = await courseOfferingService.getAllCourseOffering();
+    // zodValid only reads req.body; parse query parameters here.
+    const parsed = listOfferings.safeParse(req.query);
+    if (!parsed.success) {
+      throw new AppError(
+        400,
+        parsed.error.issues[0]?.message ?? 'invalid query parameters',
+      );
+    }
+    const result = await courseOfferingService.getAllCourseOffering(parsed.data);
 
     response(res, {
       status: 200,

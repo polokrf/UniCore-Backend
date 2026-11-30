@@ -28,20 +28,16 @@ export type AggregateResult = {
 
 export type ResultAvgAggregateOutputType = {
   marks: number | null
-  gradePoint: number | null
 }
 
 export type ResultSumAggregateOutputType = {
   marks: number | null
-  gradePoint: number | null
 }
 
 export type ResultMinAggregateOutputType = {
   id: string | null
   enrollmentId: string | null
   marks: number | null
-  grade: $Enums.Grade | null
-  gradePoint: number | null
   published: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -51,8 +47,6 @@ export type ResultMaxAggregateOutputType = {
   id: string | null
   enrollmentId: string | null
   marks: number | null
-  grade: $Enums.Grade | null
-  gradePoint: number | null
   published: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -62,8 +56,6 @@ export type ResultCountAggregateOutputType = {
   id: number
   enrollmentId: number
   marks: number
-  grade: number
-  gradePoint: number
   published: number
   createdAt: number
   updatedAt: number
@@ -73,20 +65,16 @@ export type ResultCountAggregateOutputType = {
 
 export type ResultAvgAggregateInputType = {
   marks?: true
-  gradePoint?: true
 }
 
 export type ResultSumAggregateInputType = {
   marks?: true
-  gradePoint?: true
 }
 
 export type ResultMinAggregateInputType = {
   id?: true
   enrollmentId?: true
   marks?: true
-  grade?: true
-  gradePoint?: true
   published?: true
   createdAt?: true
   updatedAt?: true
@@ -96,8 +84,6 @@ export type ResultMaxAggregateInputType = {
   id?: true
   enrollmentId?: true
   marks?: true
-  grade?: true
-  gradePoint?: true
   published?: true
   createdAt?: true
   updatedAt?: true
@@ -107,8 +93,6 @@ export type ResultCountAggregateInputType = {
   id?: true
   enrollmentId?: true
   marks?: true
-  grade?: true
-  gradePoint?: true
   published?: true
   createdAt?: true
   updatedAt?: true
@@ -205,8 +189,6 @@ export type ResultGroupByOutputType = {
   id: string
   enrollmentId: string
   marks: number
-  grade: $Enums.Grade
-  gradePoint: number
   published: boolean
   createdAt: Date
   updatedAt: Date
@@ -239,8 +221,6 @@ export type ResultWhereInput = {
   id?: Prisma.StringFilter<"Result"> | string
   enrollmentId?: Prisma.StringFilter<"Result"> | string
   marks?: Prisma.FloatFilter<"Result"> | number
-  grade?: Prisma.EnumGradeFilter<"Result"> | $Enums.Grade
-  gradePoint?: Prisma.FloatFilter<"Result"> | number
   published?: Prisma.BoolFilter<"Result"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Result"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Result"> | Date | string
@@ -251,8 +231,6 @@ export type ResultOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   enrollmentId?: Prisma.SortOrder
   marks?: Prisma.SortOrder
-  grade?: Prisma.SortOrder
-  gradePoint?: Prisma.SortOrder
   published?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -266,8 +244,6 @@ export type ResultWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.ResultWhereInput[]
   NOT?: Prisma.ResultWhereInput | Prisma.ResultWhereInput[]
   marks?: Prisma.FloatFilter<"Result"> | number
-  grade?: Prisma.EnumGradeFilter<"Result"> | $Enums.Grade
-  gradePoint?: Prisma.FloatFilter<"Result"> | number
   published?: Prisma.BoolFilter<"Result"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Result"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Result"> | Date | string
@@ -278,8 +254,6 @@ export type ResultOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   enrollmentId?: Prisma.SortOrder
   marks?: Prisma.SortOrder
-  grade?: Prisma.SortOrder
-  gradePoint?: Prisma.SortOrder
   published?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -297,8 +271,6 @@ export type ResultScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Result"> | string
   enrollmentId?: Prisma.StringWithAggregatesFilter<"Result"> | string
   marks?: Prisma.FloatWithAggregatesFilter<"Result"> | number
-  grade?: Prisma.EnumGradeWithAggregatesFilter<"Result"> | $Enums.Grade
-  gradePoint?: Prisma.FloatWithAggregatesFilter<"Result"> | number
   published?: Prisma.BoolWithAggregatesFilter<"Result"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Result"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Result"> | Date | string
@@ -307,8 +279,6 @@ export type ResultScalarWhereWithAggregatesInput = {
 export type ResultCreateInput = {
   id?: string
   marks: number
-  grade: $Enums.Grade
-  gradePoint: number
   published?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -319,8 +289,6 @@ export type ResultUncheckedCreateInput = {
   id?: string
   enrollmentId: string
   marks: number
-  grade: $Enums.Grade
-  gradePoint: number
   published?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -329,8 +297,6 @@ export type ResultUncheckedCreateInput = {
 export type ResultUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   marks?: Prisma.FloatFieldUpdateOperationsInput | number
-  grade?: Prisma.EnumGradeFieldUpdateOperationsInput | $Enums.Grade
-  gradePoint?: Prisma.FloatFieldUpdateOperationsInput | number
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -341,8 +307,6 @@ export type ResultUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   enrollmentId?: Prisma.StringFieldUpdateOperationsInput | string
   marks?: Prisma.FloatFieldUpdateOperationsInput | number
-  grade?: Prisma.EnumGradeFieldUpdateOperationsInput | $Enums.Grade
-  gradePoint?: Prisma.FloatFieldUpdateOperationsInput | number
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -352,8 +316,6 @@ export type ResultCreateManyInput = {
   id?: string
   enrollmentId: string
   marks: number
-  grade: $Enums.Grade
-  gradePoint: number
   published?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -362,8 +324,6 @@ export type ResultCreateManyInput = {
 export type ResultUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   marks?: Prisma.FloatFieldUpdateOperationsInput | number
-  grade?: Prisma.EnumGradeFieldUpdateOperationsInput | $Enums.Grade
-  gradePoint?: Prisma.FloatFieldUpdateOperationsInput | number
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -373,8 +333,6 @@ export type ResultUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   enrollmentId?: Prisma.StringFieldUpdateOperationsInput | string
   marks?: Prisma.FloatFieldUpdateOperationsInput | number
-  grade?: Prisma.EnumGradeFieldUpdateOperationsInput | $Enums.Grade
-  gradePoint?: Prisma.FloatFieldUpdateOperationsInput | number
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -389,8 +347,6 @@ export type ResultCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   enrollmentId?: Prisma.SortOrder
   marks?: Prisma.SortOrder
-  grade?: Prisma.SortOrder
-  gradePoint?: Prisma.SortOrder
   published?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -398,15 +354,12 @@ export type ResultCountOrderByAggregateInput = {
 
 export type ResultAvgOrderByAggregateInput = {
   marks?: Prisma.SortOrder
-  gradePoint?: Prisma.SortOrder
 }
 
 export type ResultMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   enrollmentId?: Prisma.SortOrder
   marks?: Prisma.SortOrder
-  grade?: Prisma.SortOrder
-  gradePoint?: Prisma.SortOrder
   published?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -416,8 +369,6 @@ export type ResultMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   enrollmentId?: Prisma.SortOrder
   marks?: Prisma.SortOrder
-  grade?: Prisma.SortOrder
-  gradePoint?: Prisma.SortOrder
   published?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -425,7 +376,6 @@ export type ResultMinOrderByAggregateInput = {
 
 export type ResultSumOrderByAggregateInput = {
   marks?: Prisma.SortOrder
-  gradePoint?: Prisma.SortOrder
 }
 
 export type ResultCreateNestedOneWithoutEnrollmentInput = {
@@ -460,15 +410,9 @@ export type ResultUncheckedUpdateOneWithoutEnrollmentNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ResultUpdateToOneWithWhereWithoutEnrollmentInput, Prisma.ResultUpdateWithoutEnrollmentInput>, Prisma.ResultUncheckedUpdateWithoutEnrollmentInput>
 }
 
-export type EnumGradeFieldUpdateOperationsInput = {
-  set?: $Enums.Grade
-}
-
 export type ResultCreateWithoutEnrollmentInput = {
   id?: string
   marks: number
-  grade: $Enums.Grade
-  gradePoint: number
   published?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -477,8 +421,6 @@ export type ResultCreateWithoutEnrollmentInput = {
 export type ResultUncheckedCreateWithoutEnrollmentInput = {
   id?: string
   marks: number
-  grade: $Enums.Grade
-  gradePoint: number
   published?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -503,8 +445,6 @@ export type ResultUpdateToOneWithWhereWithoutEnrollmentInput = {
 export type ResultUpdateWithoutEnrollmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   marks?: Prisma.FloatFieldUpdateOperationsInput | number
-  grade?: Prisma.EnumGradeFieldUpdateOperationsInput | $Enums.Grade
-  gradePoint?: Prisma.FloatFieldUpdateOperationsInput | number
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -513,8 +453,6 @@ export type ResultUpdateWithoutEnrollmentInput = {
 export type ResultUncheckedUpdateWithoutEnrollmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   marks?: Prisma.FloatFieldUpdateOperationsInput | number
-  grade?: Prisma.EnumGradeFieldUpdateOperationsInput | $Enums.Grade
-  gradePoint?: Prisma.FloatFieldUpdateOperationsInput | number
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -526,8 +464,6 @@ export type ResultSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   id?: boolean
   enrollmentId?: boolean
   marks?: boolean
-  grade?: boolean
-  gradePoint?: boolean
   published?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -538,8 +474,6 @@ export type ResultSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   id?: boolean
   enrollmentId?: boolean
   marks?: boolean
-  grade?: boolean
-  gradePoint?: boolean
   published?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -550,8 +484,6 @@ export type ResultSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   id?: boolean
   enrollmentId?: boolean
   marks?: boolean
-  grade?: boolean
-  gradePoint?: boolean
   published?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -562,14 +494,12 @@ export type ResultSelectScalar = {
   id?: boolean
   enrollmentId?: boolean
   marks?: boolean
-  grade?: boolean
-  gradePoint?: boolean
   published?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ResultOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "enrollmentId" | "marks" | "grade" | "gradePoint" | "published" | "createdAt" | "updatedAt", ExtArgs["result"]["result"]>
+export type ResultOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "enrollmentId" | "marks" | "published" | "createdAt" | "updatedAt", ExtArgs["result"]["result"]>
 export type ResultInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   enrollment?: boolean | Prisma.EnrollmentDefaultArgs<ExtArgs>
 }
@@ -589,8 +519,6 @@ export type $ResultPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     id: string
     enrollmentId: string
     marks: number
-    grade: $Enums.Grade
-    gradePoint: number
     published: boolean
     createdAt: Date
     updatedAt: Date
@@ -1021,8 +949,6 @@ export interface ResultFieldRefs {
   readonly id: Prisma.FieldRef<"Result", 'String'>
   readonly enrollmentId: Prisma.FieldRef<"Result", 'String'>
   readonly marks: Prisma.FieldRef<"Result", 'Float'>
-  readonly grade: Prisma.FieldRef<"Result", 'Grade'>
-  readonly gradePoint: Prisma.FieldRef<"Result", 'Float'>
   readonly published: Prisma.FieldRef<"Result", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Result", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Result", 'DateTime'>

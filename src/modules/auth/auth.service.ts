@@ -9,12 +9,42 @@ import redisClient from '../../lib/redis';
 import path from 'path';
 import ejs from 'ejs'
 import transporter from '../../lib/nodemialer';
-import crypto from 'crypto'
-import { error } from 'console';
+import crypto from 'crypto';
 
+const DUMMY_PASSWORD_HASH = bcrypt.hashSync('invalid-login-attempt', 10);
+
+interface AuthUserClaims {
+  id: string;
+  name: string;
+  email: string;
+  role: JwtPayload['role'];
+}
+
+const issueAuthTokens = (user: AuthUserClaims) => {
+  const basePayload: JwtPayload = {
+    userId: user.id,
+    name: user.name,
+    email: user.email,
+    role: user.role,
+  };
+
+  const accessToken = jwtToken.singToken(
+    { ...basePayload, jti: crypto.randomUUID() },
+    config.access_secret,
+    { expiresIn: config.access_expired } as SignOptions,
+  );
+
+  const refreshToken = jwtToken.singToken(
+    { ...basePayload, jti: crypto.randomUUID() },
+    config.refresh_secret,
+    { expiresIn: config.refresh_expired } as SignOptions,
+  );
+
+  return { accessToken, refreshToken };
+};
 
 const userRegister = async (payload: IRegister) => {
-  const { firstName, email, password } = payload;
+  const { name, email, password } = payload;
 
   const exitsUser = await prisma.user.findUnique({
     where: {
@@ -33,7 +63,7 @@ const userRegister = async (payload: IRegister) => {
   const hasPassword = await bcrypt.hash(password, Number(config.password_salt));
   
   const userData = {
-    firstName,
+    name,
     email,
     password:hasPassword
   }
@@ -65,7 +95,7 @@ const userRegister = async (payload: IRegister) => {
   );
 
   const html = await ejs.renderFile(ejsFilePath, {
-    name:firstName,
+    name,
     otp
   });
 
@@ -92,11 +122,11 @@ const registerEmailVerify = async (payload:IVerifyEmail) => {
   })
 
   if (exitsUser && !exitsUser.isActive) {
-    throw new Error('your account has blocked');
+    throw new AppError(403, 'your account has blocked');
   }
 
   if ( exitsUser?.isEmailVerified) {
-    throw new Error('email already verified');
+    throw new AppError(409, 'email already verified');
   }
 
   const otpKey = `verify-email-otp:${email}`;
@@ -104,11 +134,11 @@ const registerEmailVerify = async (payload:IVerifyEmail) => {
   // console.log(redisOtp,'registerOtp')
 
   if (!redisOtp) {
-    throw new Error('redis otp is missing')
+    throw new AppError(400, 'otp is missing or expired')
   }
 
   if (redisOtp !== otp) {
-    throw new Error('this otp not match plz provide valid OTP')
+    throw new AppError(400, 'this otp not match plz provide valid OTP')
   }
 
   await redisClient.del(otpKey)
@@ -116,14 +146,19 @@ const registerEmailVerify = async (payload:IVerifyEmail) => {
   const userDataKey = `register-user-payload:${email}`;
   const redisPayload = await redisClient.get(userDataKey)
   if (!redisPayload) {
-      throw new Error('user payload missing')
+      throw new AppError(400, 'registration data expired plz register again')
   }
 
-  const userPayload:IRegister = JSON.parse(redisPayload)
+  let userPayload: IRegister;
+  try {
+    userPayload = JSON.parse(redisPayload);
+  } catch {
+    throw new AppError(400, 'invalid registration data');
+  }
 
   const insertUser = await prisma.user.create({
     data: {
-      firstName: userPayload.firstName,
+      name: userPayload.name,
       email: userPayload.email,
       password: userPayload.password,
       isEmailVerified:true
@@ -136,7 +171,7 @@ const registerEmailVerify = async (payload:IVerifyEmail) => {
   const ejsFilePath = path.join(process.cwd(),'/src/modules/Template/verify.email.success.ejs', );
 
   const html = await ejs.renderFile(ejsFilePath, {
-    name:insertUser.firstName,
+    name: insertUser.name,
 
   });
 
@@ -156,20 +191,7 @@ const registerEmailVerify = async (payload:IVerifyEmail) => {
     }
   })
 
-  const jwtPayload:JwtPayload = {
-    userId:user.id,
-    name: user?.firstName,
-    email: user.email,
-    role: user.role,
-  }
-
-  const accessToken = jwtToken.singToken(jwtPayload, config.access_secret, {
-    expiresIn: config.access_expired,
-  } as SignOptions);
-
-  const refreshToken = jwtToken.singToken(jwtPayload, config.refresh_secret, {
-    expiresIn: config.refresh_expired,
-  } as SignOptions);
+  const { accessToken, refreshToken } = issueAuthTokens(user);
 
   return {
     user,
@@ -185,10 +207,15 @@ const reSendOtp = async(email:string)=>{
 
   const userData = await redisClient.get(dataKey)
   if(!userData){
-    throw new Error('user data time expire plz register agin')
+    throw new AppError(400, 'registration data expired plz register again')
   }
 
-  const redisUserData = JSON.parse(userData)
+  let redisUserData: IRegister;
+  try {
+    redisUserData = JSON.parse(userData);
+  } catch {
+    throw new AppError(400, 'invalid registration data');
+  }
 
   
 
@@ -216,7 +243,7 @@ const reSendOtp = async(email:string)=>{
  );
 
  const html = await ejs.renderFile(ejsFilePath, {
-   name: redisUserData?.firstName,
+   name: redisUserData?.name,
    otp,
  });
 
@@ -240,7 +267,9 @@ const userLogin = async (payload: ILogin) => {
   });
 
   if (!user) {
-    throw new AppError(401, 'you do not login plz register first');
+    // Same response as a wrong password to avoid account enumeration.
+    await bcrypt.compare(password, DUMMY_PASSWORD_HASH);
+    throw new AppError(401, 'invalid credentials');
   }
 
   if (!user.isActive) {
@@ -255,31 +284,10 @@ const userLogin = async (payload: ILogin) => {
   const comPassword = await bcrypt.compare(password, userPassword);
 
   if (!comPassword) {
-    throw new AppError(
-      401,
-      'your password do not match plz give valid password',
-    );
+    throw new AppError(401, 'invalid credentials');
   }
 
-  const jwtPayload: JwtPayload = {
-    userId: user.id,
-    name: user?.firstName,
-    email: user.email,
-    role: user.role,
-  };
-
-  const accessToken = jwtToken.singToken(jwtPayload, config.access_secret, {
-    expiresIn: config.access_expired,
-  } as SignOptions);
-
-  const refreshToken = jwtToken.singToken(jwtPayload, config.refresh_secret, {
-    expiresIn: config.refresh_expired,
-  } as SignOptions);
-
-  return {
-    accessToken,
-    refreshToken,
-  };
+  return issueAuthTokens(user);
 };
 
 const myProfile = async (userId: string) => {

@@ -3,7 +3,15 @@ import { adminController } from './admin.controller';
 import auth from '../../middleWear/auth';
 import { Role } from '../../../generated/prisma/enums';
 import zodValid from '../../middleWear/zodValid';
-import { updateTeacherStatusSchema } from './admin.zodValid';
+import {
+  adminEnrollmentsQuerySchema,
+  adminResultsQuerySchema,
+  adminStudentsQuerySchema,
+  adminTeachersQuerySchema,
+  adminUsersQuerySchema,
+  reconcilePaymentAttemptSchema,
+  updateTeacherStatusSchema,
+} from './admin.zodValid';
 
 
 const router = express.Router();
@@ -11,30 +19,35 @@ const router = express.Router();
 router.get(
   '/users',
   auth(Role.ADMIN, Role.SUPER_ADMIN),
+  zodValid(adminUsersQuerySchema, 'query'),
   adminController.getAllUsers,
 );
 
 router.get(
   '/teachers',
   auth(Role.ADMIN, Role.SUPER_ADMIN),
+  zodValid(adminTeachersQuerySchema, 'query'),
   adminController.getAllTeacher,
 );
 
 router.get(
   '/students',
   auth(Role.ADMIN, Role.SUPER_ADMIN),
+  zodValid(adminStudentsQuerySchema, 'query'),
   adminController.getAllStudent,
 );
 
 router.get(
   '/enrollments',
   auth(Role.ADMIN, Role.SUPER_ADMIN),
+  zodValid(adminEnrollmentsQuerySchema, 'query'),
   adminController.getAllEnrolment,
 );
 
 router.get(
   '/results',
   auth(Role.ADMIN, Role.SUPER_ADMIN),
+  zodValid(adminResultsQuerySchema, 'query'),
   adminController.getAllResult,
 );
 
@@ -51,6 +64,13 @@ router.patch(
   auth(Role.ADMIN, Role.SUPER_ADMIN),
   zodValid(updateTeacherStatusSchema),
   adminController.updateStudentStatus,
+);
+
+router.post(
+  '/payment-attempts/reconcile',
+  auth(Role.ADMIN, Role.SUPER_ADMIN),
+  zodValid(reconcilePaymentAttemptSchema),
+  adminController.reconcilePaymentAttempt,
 );
 
 export const adminRouter = router;

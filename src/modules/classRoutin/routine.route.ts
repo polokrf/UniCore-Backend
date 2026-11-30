@@ -14,7 +14,6 @@ router.get(
   auth(
     Role.ADMIN,
     Role.SUPER_ADMIN,
-    Role.DEPARTMENT_HEAD,
     Role.TEACHER,
     Role.STUDENT,
   ),
@@ -26,7 +25,6 @@ router.get(
   auth(
     Role.ADMIN,
     Role.SUPER_ADMIN,
-    Role.DEPARTMENT_HEAD,
     Role.TEACHER,
     Role.STUDENT,
   ),

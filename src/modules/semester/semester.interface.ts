@@ -1,15 +1,20 @@
+import { SemesterTerm } from '../../../generated/prisma/enums';
+
 export interface ISemester {
-  name: string;
+  term: SemesterTerm;
   year: number;
   startDate: string;
   endDate: string;
+  enrollmentOpen?: boolean;
+  isCurrent?: boolean;
 }
 export interface ISemesterUpdate {
-  name?: string;
+  term?: SemesterTerm;
   year?: number;
   startDate?: string;
   endDate?: string;
   isActive?: boolean;
+  enrollmentOpen?: boolean;
 }
 
 export interface IQuery {

@@ -1,22 +1,28 @@
 enum Role {
   SUPER_ADMIN
   ADMIN
-  DEPARTMENT_HEAD
   TEACHER
   STUDENT
   USER
 }
 
-enum TeacherStatus {
+enum ProfileStatus {
   PENDING
   APPROVED
   REJECTED
+  SUSPENDED
 }
 
-enum StudentStatus {
-  PENDING
-  APPROVED
-  REJECTED
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+}
+
+enum SemesterTerm {
+  SPRING
+  SUMMER
+  FALL
 }
 
 enum EnrollmentStatus {
@@ -38,6 +44,24 @@ enum PaymentGateway {
   BKASH
 }
 
+enum PaymentAttemptStatus {
+  CREATED
+  CREATE_AMBIGUOUS
+  ACTIVE
+  EXECUTE_AMBIGUOUS
+  SETTLED
+  FAILED
+  CANCELLED
+  ABANDONED
+}
+
+enum PaymentAttemptResolution {
+  CREATE
+  CALLBACK
+  EXECUTE
+  QUERY
+  MANUAL
+}
 
 enum DayOfWeek {
   SATURDAY
@@ -47,18 +71,4 @@ enum DayOfWeek {
   WEDNESDAY
   THURSDAY
   FRIDAY
-}
-
-
-enum Grade {
-  A_PLUS
-  A
-  A_MINUS
-  B_PLUS
-  B
-  B_MINUS
-  C_PLUS
-  C
-  D
-  F
 }

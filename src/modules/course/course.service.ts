@@ -2,7 +2,6 @@ import { prisma } from '../../lib/prisma';
 import { ICourse, ICourseUpdate, IQuery } from './course.interface';
 import { AppError } from '../../utils/AppError';
 import { Prisma } from '../../../generated/prisma/browser';
-import { is } from 'zod/v4/locales';
 
 const createCourse = async (payload: ICourse) => {
   const { departmentId, code, title, description, credit } = payload;
@@ -30,13 +29,23 @@ const createCourse = async (payload: ICourse) => {
   return result;
 };
 
+const normalizePagination = (query: IQuery) => {
+  const requestedPage = Number(query.page);
+  const requestedLimit = Number(query.limit);
+  const page = Number.isFinite(requestedPage)
+    ? Math.max(Math.trunc(requestedPage), 1)
+    : 1;
+  const limit = Number.isFinite(requestedLimit)
+    ? Math.min(Math.max(Math.trunc(requestedLimit), 1), 100)
+    : 10;
+  return { page, limit, skip: (page - 1) * limit };
+};
+
 const getAllCourse = async (query:IQuery) => {
-  const { search, isActive, page = 1, limit = 10 } = query;
+  const { search, isActive } = query;
   const active = isActive === 'ACTIVE' ? true : isActive === 'BLOCKED' ? false : undefined;
 
-  const limitNumber = Number(limit);
-  const numberPage = Number(page);
-  const skip = (numberPage - 1) * limitNumber;
+  const { page, limit, skip } = normalizePagination(query);
 
 
  const where : Prisma.CourseWhereInput={
@@ -54,7 +63,7 @@ const getAllCourse = async (query:IQuery) => {
   const result = await prisma.course.findMany({
     where,
     skip,
-    take:limitNumber
+    take: limit
   });
 
  const total = await prisma.course.count({
@@ -64,10 +73,11 @@ const getAllCourse = async (query:IQuery) => {
    return {
      data: result,
      meta: {
-       page: numberPage,
-       limit: limitNumber,
+       page,
+       limit,
+       skip,
        total,
-       totalPage: Math.ceil(total / limitNumber),
+       totalPage: Math.ceil(total / limit),
      },
    };
 };
@@ -84,12 +94,16 @@ const getSingleCourse = async (id: string) => {
 };
 
 const updateCourse = async (payload: ICourseUpdate, id: string) => {
+  const { code, title, description, credit } = payload;
   const result = await prisma.course.update({
     where: {
       id: id,
     },
     data: {
-      ...payload,
+      ...(code !== undefined && { code }),
+      ...(title !== undefined && { title }),
+      ...(description !== undefined && { description }),
+      ...(credit !== undefined && { credit }),
     },
   });
 

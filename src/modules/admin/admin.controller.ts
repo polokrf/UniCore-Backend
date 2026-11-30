@@ -90,6 +90,20 @@ const updateStudentStatus = catchAsync(async (req, res) => {
   });
 });
 
+const reconcilePaymentAttempt = catchAsync(async (req, res) => {
+  const result = await adminService.reconcilePaymentAttempt({
+    attemptId: req.body.attemptId,
+    paymentID: req.body.paymentID,
+  });
+
+  response(res, {
+    status: 200,
+    success: true,
+    message: 'Payment attempt reconciled successfully',
+    data: result,
+  });
+});
+
 export const adminController = {
   getAllUsers,
   getAllTeacher,
@@ -98,4 +112,5 @@ export const adminController = {
   getAllResult,
   updateTeacherStatus,
   updateStudentStatus,
+  reconcilePaymentAttempt,
 };

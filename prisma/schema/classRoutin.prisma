@@ -1,18 +1,18 @@
 model ClassRoutine {
-  id               String   @id @default(uuid())
+  id               String    @id @default(uuid())
   courseOfferingId String
+  day              DayOfWeek
+  startTime        String // "HH:mm" e.g. "09:00"
+  endTime          String
+  room             String
+  isActive         Boolean   @default(true)
 
-  day       DayOfWeek
-  startTime String 
-  endTime   String
-  room      String
-
-  isActive Boolean  @default(true)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  courseOffering CourseOffering @relation(fields: [courseOfferingId],references: [id],onDelete: Cascade)
-  
+  courseOffering CourseOffering @relation(fields: [courseOfferingId], references: [id], onDelete: Cascade)
+
   @@unique([courseOfferingId, day, startTime, endTime])
+  @@index([day, room])
   @@map("class_routines")
 }

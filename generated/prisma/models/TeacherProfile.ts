@@ -35,9 +35,8 @@ export type TeacherProfileMinAggregateOutputType = {
   specialization: string | null
   joiningDate: Date | null
   bio: string | null
-  status: $Enums.TeacherStatus | null
+  status: $Enums.ProfileStatus | null
   rejectionReason: string | null
-  isActive: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -53,9 +52,8 @@ export type TeacherProfileMaxAggregateOutputType = {
   specialization: string | null
   joiningDate: Date | null
   bio: string | null
-  status: $Enums.TeacherStatus | null
+  status: $Enums.ProfileStatus | null
   rejectionReason: string | null
-  isActive: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -73,7 +71,6 @@ export type TeacherProfileCountAggregateOutputType = {
   bio: number
   status: number
   rejectionReason: number
-  isActive: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -93,7 +90,6 @@ export type TeacherProfileMinAggregateInputType = {
   bio?: true
   status?: true
   rejectionReason?: true
-  isActive?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -111,7 +107,6 @@ export type TeacherProfileMaxAggregateInputType = {
   bio?: true
   status?: true
   rejectionReason?: true
-  isActive?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -129,7 +124,6 @@ export type TeacherProfileCountAggregateInputType = {
   bio?: true
   status?: true
   rejectionReason?: true
-  isActive?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -218,9 +212,8 @@ export type TeacherProfileGroupByOutputType = {
   specialization: string | null
   joiningDate: Date | null
   bio: string | null
-  status: $Enums.TeacherStatus
+  status: $Enums.ProfileStatus
   rejectionReason: string | null
-  isActive: boolean
   createdAt: Date
   updatedAt: Date
   _count: TeacherProfileCountAggregateOutputType | null
@@ -257,11 +250,11 @@ export type TeacherProfileWhereInput = {
   specialization?: Prisma.StringNullableFilter<"TeacherProfile"> | string | null
   joiningDate?: Prisma.DateTimeNullableFilter<"TeacherProfile"> | Date | string | null
   bio?: Prisma.StringNullableFilter<"TeacherProfile"> | string | null
-  status?: Prisma.EnumTeacherStatusFilter<"TeacherProfile"> | $Enums.TeacherStatus
+  status?: Prisma.EnumProfileStatusFilter<"TeacherProfile"> | $Enums.ProfileStatus
   rejectionReason?: Prisma.StringNullableFilter<"TeacherProfile"> | string | null
-  isActive?: Prisma.BoolFilter<"TeacherProfile"> | boolean
   createdAt?: Prisma.DateTimeFilter<"TeacherProfile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TeacherProfile"> | Date | string
+  headOfDepartment?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
   courseOfferings?: Prisma.CourseOfferingListRelationFilter
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   department?: Prisma.XOR<Prisma.DepartmentScalarRelationFilter, Prisma.DepartmentWhereInput>
@@ -280,9 +273,9 @@ export type TeacherProfileOrderByWithRelationInput = {
   bio?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   rejectionReason?: Prisma.SortOrderInput | Prisma.SortOrder
-  isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  headOfDepartment?: Prisma.DepartmentOrderByWithRelationInput
   courseOfferings?: Prisma.CourseOfferingOrderByRelationAggregateInput
   user?: Prisma.UserOrderByWithRelationInput
   department?: Prisma.DepartmentOrderByWithRelationInput
@@ -302,11 +295,11 @@ export type TeacherProfileWhereUniqueInput = Prisma.AtLeast<{
   specialization?: Prisma.StringNullableFilter<"TeacherProfile"> | string | null
   joiningDate?: Prisma.DateTimeNullableFilter<"TeacherProfile"> | Date | string | null
   bio?: Prisma.StringNullableFilter<"TeacherProfile"> | string | null
-  status?: Prisma.EnumTeacherStatusFilter<"TeacherProfile"> | $Enums.TeacherStatus
+  status?: Prisma.EnumProfileStatusFilter<"TeacherProfile"> | $Enums.ProfileStatus
   rejectionReason?: Prisma.StringNullableFilter<"TeacherProfile"> | string | null
-  isActive?: Prisma.BoolFilter<"TeacherProfile"> | boolean
   createdAt?: Prisma.DateTimeFilter<"TeacherProfile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TeacherProfile"> | Date | string
+  headOfDepartment?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
   courseOfferings?: Prisma.CourseOfferingListRelationFilter
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   department?: Prisma.XOR<Prisma.DepartmentScalarRelationFilter, Prisma.DepartmentWhereInput>
@@ -325,7 +318,6 @@ export type TeacherProfileOrderByWithAggregationInput = {
   bio?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   rejectionReason?: Prisma.SortOrderInput | Prisma.SortOrder
-  isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.TeacherProfileCountOrderByAggregateInput
@@ -347,9 +339,8 @@ export type TeacherProfileScalarWhereWithAggregatesInput = {
   specialization?: Prisma.StringNullableWithAggregatesFilter<"TeacherProfile"> | string | null
   joiningDate?: Prisma.DateTimeNullableWithAggregatesFilter<"TeacherProfile"> | Date | string | null
   bio?: Prisma.StringNullableWithAggregatesFilter<"TeacherProfile"> | string | null
-  status?: Prisma.EnumTeacherStatusWithAggregatesFilter<"TeacherProfile"> | $Enums.TeacherStatus
+  status?: Prisma.EnumProfileStatusWithAggregatesFilter<"TeacherProfile"> | $Enums.ProfileStatus
   rejectionReason?: Prisma.StringNullableWithAggregatesFilter<"TeacherProfile"> | string | null
-  isActive?: Prisma.BoolWithAggregatesFilter<"TeacherProfile"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"TeacherProfile"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"TeacherProfile"> | Date | string
 }
@@ -363,11 +354,11 @@ export type TeacherProfileCreateInput = {
   specialization?: string | null
   joiningDate?: Date | string | null
   bio?: string | null
-  status?: $Enums.TeacherStatus
+  status?: $Enums.ProfileStatus
   rejectionReason?: string | null
-  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  headOfDepartment?: Prisma.DepartmentCreateNestedOneWithoutHeadInput
   courseOfferings?: Prisma.CourseOfferingCreateNestedManyWithoutTeacherInput
   user: Prisma.UserCreateNestedOneWithoutTeacherProfileInput
   department: Prisma.DepartmentCreateNestedOneWithoutTeachersInput
@@ -384,11 +375,11 @@ export type TeacherProfileUncheckedCreateInput = {
   specialization?: string | null
   joiningDate?: Date | string | null
   bio?: string | null
-  status?: $Enums.TeacherStatus
+  status?: $Enums.ProfileStatus
   rejectionReason?: string | null
-  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  headOfDepartment?: Prisma.DepartmentUncheckedCreateNestedOneWithoutHeadInput
   courseOfferings?: Prisma.CourseOfferingUncheckedCreateNestedManyWithoutTeacherInput
 }
 
@@ -401,11 +392,11 @@ export type TeacherProfileUpdateInput = {
   specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumTeacherStatusFieldUpdateOperationsInput | $Enums.TeacherStatus
+  status?: Prisma.EnumProfileStatusFieldUpdateOperationsInput | $Enums.ProfileStatus
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  headOfDepartment?: Prisma.DepartmentUpdateOneWithoutHeadNestedInput
   courseOfferings?: Prisma.CourseOfferingUpdateManyWithoutTeacherNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutTeacherProfileNestedInput
   department?: Prisma.DepartmentUpdateOneRequiredWithoutTeachersNestedInput
@@ -422,11 +413,11 @@ export type TeacherProfileUncheckedUpdateInput = {
   specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumTeacherStatusFieldUpdateOperationsInput | $Enums.TeacherStatus
+  status?: Prisma.EnumProfileStatusFieldUpdateOperationsInput | $Enums.ProfileStatus
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  headOfDepartment?: Prisma.DepartmentUncheckedUpdateOneWithoutHeadNestedInput
   courseOfferings?: Prisma.CourseOfferingUncheckedUpdateManyWithoutTeacherNestedInput
 }
 
@@ -441,9 +432,8 @@ export type TeacherProfileCreateManyInput = {
   specialization?: string | null
   joiningDate?: Date | string | null
   bio?: string | null
-  status?: $Enums.TeacherStatus
+  status?: $Enums.ProfileStatus
   rejectionReason?: string | null
-  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -457,9 +447,8 @@ export type TeacherProfileUpdateManyMutationInput = {
   specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumTeacherStatusFieldUpdateOperationsInput | $Enums.TeacherStatus
+  status?: Prisma.EnumProfileStatusFieldUpdateOperationsInput | $Enums.ProfileStatus
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -475,9 +464,8 @@ export type TeacherProfileUncheckedUpdateManyInput = {
   specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumTeacherStatusFieldUpdateOperationsInput | $Enums.TeacherStatus
+  status?: Prisma.EnumProfileStatusFieldUpdateOperationsInput | $Enums.ProfileStatus
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -510,7 +498,6 @@ export type TeacherProfileCountOrderByAggregateInput = {
   bio?: Prisma.SortOrder
   status?: Prisma.SortOrder
   rejectionReason?: Prisma.SortOrder
-  isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -528,7 +515,6 @@ export type TeacherProfileMaxOrderByAggregateInput = {
   bio?: Prisma.SortOrder
   status?: Prisma.SortOrder
   rejectionReason?: Prisma.SortOrder
-  isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -546,7 +532,6 @@ export type TeacherProfileMinOrderByAggregateInput = {
   bio?: Prisma.SortOrder
   status?: Prisma.SortOrder
   rejectionReason?: Prisma.SortOrder
-  isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -567,6 +552,12 @@ export type TeacherProfileUpdateOneWithoutCourseOfferingsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TeacherProfileUpdateToOneWithWhereWithoutCourseOfferingsInput, Prisma.TeacherProfileUpdateWithoutCourseOfferingsInput>, Prisma.TeacherProfileUncheckedUpdateWithoutCourseOfferingsInput>
 }
 
+export type TeacherProfileCreateNestedOneWithoutHeadOfDepartmentInput = {
+  create?: Prisma.XOR<Prisma.TeacherProfileCreateWithoutHeadOfDepartmentInput, Prisma.TeacherProfileUncheckedCreateWithoutHeadOfDepartmentInput>
+  connectOrCreate?: Prisma.TeacherProfileCreateOrConnectWithoutHeadOfDepartmentInput
+  connect?: Prisma.TeacherProfileWhereUniqueInput
+}
+
 export type TeacherProfileCreateNestedManyWithoutDepartmentInput = {
   create?: Prisma.XOR<Prisma.TeacherProfileCreateWithoutDepartmentInput, Prisma.TeacherProfileUncheckedCreateWithoutDepartmentInput> | Prisma.TeacherProfileCreateWithoutDepartmentInput[] | Prisma.TeacherProfileUncheckedCreateWithoutDepartmentInput[]
   connectOrCreate?: Prisma.TeacherProfileCreateOrConnectWithoutDepartmentInput | Prisma.TeacherProfileCreateOrConnectWithoutDepartmentInput[]
@@ -579,6 +570,16 @@ export type TeacherProfileUncheckedCreateNestedManyWithoutDepartmentInput = {
   connectOrCreate?: Prisma.TeacherProfileCreateOrConnectWithoutDepartmentInput | Prisma.TeacherProfileCreateOrConnectWithoutDepartmentInput[]
   createMany?: Prisma.TeacherProfileCreateManyDepartmentInputEnvelope
   connect?: Prisma.TeacherProfileWhereUniqueInput | Prisma.TeacherProfileWhereUniqueInput[]
+}
+
+export type TeacherProfileUpdateOneWithoutHeadOfDepartmentNestedInput = {
+  create?: Prisma.XOR<Prisma.TeacherProfileCreateWithoutHeadOfDepartmentInput, Prisma.TeacherProfileUncheckedCreateWithoutHeadOfDepartmentInput>
+  connectOrCreate?: Prisma.TeacherProfileCreateOrConnectWithoutHeadOfDepartmentInput
+  upsert?: Prisma.TeacherProfileUpsertWithoutHeadOfDepartmentInput
+  disconnect?: Prisma.TeacherProfileWhereInput | boolean
+  delete?: Prisma.TeacherProfileWhereInput | boolean
+  connect?: Prisma.TeacherProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TeacherProfileUpdateToOneWithWhereWithoutHeadOfDepartmentInput, Prisma.TeacherProfileUpdateWithoutHeadOfDepartmentInput>, Prisma.TeacherProfileUncheckedUpdateWithoutHeadOfDepartmentInput>
 }
 
 export type TeacherProfileUpdateManyWithoutDepartmentNestedInput = {
@@ -607,10 +608,6 @@ export type TeacherProfileUncheckedUpdateManyWithoutDepartmentNestedInput = {
   update?: Prisma.TeacherProfileUpdateWithWhereUniqueWithoutDepartmentInput | Prisma.TeacherProfileUpdateWithWhereUniqueWithoutDepartmentInput[]
   updateMany?: Prisma.TeacherProfileUpdateManyWithWhereWithoutDepartmentInput | Prisma.TeacherProfileUpdateManyWithWhereWithoutDepartmentInput[]
   deleteMany?: Prisma.TeacherProfileScalarWhereInput | Prisma.TeacherProfileScalarWhereInput[]
-}
-
-export type EnumTeacherStatusFieldUpdateOperationsInput = {
-  set?: $Enums.TeacherStatus
 }
 
 export type TeacherProfileCreateNestedOneWithoutUserInput = {
@@ -654,11 +651,11 @@ export type TeacherProfileCreateWithoutCourseOfferingsInput = {
   specialization?: string | null
   joiningDate?: Date | string | null
   bio?: string | null
-  status?: $Enums.TeacherStatus
+  status?: $Enums.ProfileStatus
   rejectionReason?: string | null
-  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  headOfDepartment?: Prisma.DepartmentCreateNestedOneWithoutHeadInput
   user: Prisma.UserCreateNestedOneWithoutTeacherProfileInput
   department: Prisma.DepartmentCreateNestedOneWithoutTeachersInput
 }
@@ -674,11 +671,11 @@ export type TeacherProfileUncheckedCreateWithoutCourseOfferingsInput = {
   specialization?: string | null
   joiningDate?: Date | string | null
   bio?: string | null
-  status?: $Enums.TeacherStatus
+  status?: $Enums.ProfileStatus
   rejectionReason?: string | null
-  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  headOfDepartment?: Prisma.DepartmentUncheckedCreateNestedOneWithoutHeadInput
 }
 
 export type TeacherProfileCreateOrConnectWithoutCourseOfferingsInput = {
@@ -706,11 +703,11 @@ export type TeacherProfileUpdateWithoutCourseOfferingsInput = {
   specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumTeacherStatusFieldUpdateOperationsInput | $Enums.TeacherStatus
+  status?: Prisma.EnumProfileStatusFieldUpdateOperationsInput | $Enums.ProfileStatus
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  headOfDepartment?: Prisma.DepartmentUpdateOneWithoutHeadNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutTeacherProfileNestedInput
   department?: Prisma.DepartmentUpdateOneRequiredWithoutTeachersNestedInput
 }
@@ -726,11 +723,52 @@ export type TeacherProfileUncheckedUpdateWithoutCourseOfferingsInput = {
   specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumTeacherStatusFieldUpdateOperationsInput | $Enums.TeacherStatus
+  status?: Prisma.EnumProfileStatusFieldUpdateOperationsInput | $Enums.ProfileStatus
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  headOfDepartment?: Prisma.DepartmentUncheckedUpdateOneWithoutHeadNestedInput
+}
+
+export type TeacherProfileCreateWithoutHeadOfDepartmentInput = {
+  id?: string
+  employeeId?: string | null
+  designation: string
+  phone?: string | null
+  qualification?: string | null
+  specialization?: string | null
+  joiningDate?: Date | string | null
+  bio?: string | null
+  status?: $Enums.ProfileStatus
+  rejectionReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  courseOfferings?: Prisma.CourseOfferingCreateNestedManyWithoutTeacherInput
+  user: Prisma.UserCreateNestedOneWithoutTeacherProfileInput
+  department: Prisma.DepartmentCreateNestedOneWithoutTeachersInput
+}
+
+export type TeacherProfileUncheckedCreateWithoutHeadOfDepartmentInput = {
+  id?: string
+  userId: string
+  departmentId: string
+  employeeId?: string | null
+  designation: string
+  phone?: string | null
+  qualification?: string | null
+  specialization?: string | null
+  joiningDate?: Date | string | null
+  bio?: string | null
+  status?: $Enums.ProfileStatus
+  rejectionReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  courseOfferings?: Prisma.CourseOfferingUncheckedCreateNestedManyWithoutTeacherInput
+}
+
+export type TeacherProfileCreateOrConnectWithoutHeadOfDepartmentInput = {
+  where: Prisma.TeacherProfileWhereUniqueInput
+  create: Prisma.XOR<Prisma.TeacherProfileCreateWithoutHeadOfDepartmentInput, Prisma.TeacherProfileUncheckedCreateWithoutHeadOfDepartmentInput>
 }
 
 export type TeacherProfileCreateWithoutDepartmentInput = {
@@ -742,11 +780,11 @@ export type TeacherProfileCreateWithoutDepartmentInput = {
   specialization?: string | null
   joiningDate?: Date | string | null
   bio?: string | null
-  status?: $Enums.TeacherStatus
+  status?: $Enums.ProfileStatus
   rejectionReason?: string | null
-  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  headOfDepartment?: Prisma.DepartmentCreateNestedOneWithoutHeadInput
   courseOfferings?: Prisma.CourseOfferingCreateNestedManyWithoutTeacherInput
   user: Prisma.UserCreateNestedOneWithoutTeacherProfileInput
 }
@@ -761,11 +799,11 @@ export type TeacherProfileUncheckedCreateWithoutDepartmentInput = {
   specialization?: string | null
   joiningDate?: Date | string | null
   bio?: string | null
-  status?: $Enums.TeacherStatus
+  status?: $Enums.ProfileStatus
   rejectionReason?: string | null
-  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  headOfDepartment?: Prisma.DepartmentUncheckedCreateNestedOneWithoutHeadInput
   courseOfferings?: Prisma.CourseOfferingUncheckedCreateNestedManyWithoutTeacherInput
 }
 
@@ -777,6 +815,53 @@ export type TeacherProfileCreateOrConnectWithoutDepartmentInput = {
 export type TeacherProfileCreateManyDepartmentInputEnvelope = {
   data: Prisma.TeacherProfileCreateManyDepartmentInput | Prisma.TeacherProfileCreateManyDepartmentInput[]
   skipDuplicates?: boolean
+}
+
+export type TeacherProfileUpsertWithoutHeadOfDepartmentInput = {
+  update: Prisma.XOR<Prisma.TeacherProfileUpdateWithoutHeadOfDepartmentInput, Prisma.TeacherProfileUncheckedUpdateWithoutHeadOfDepartmentInput>
+  create: Prisma.XOR<Prisma.TeacherProfileCreateWithoutHeadOfDepartmentInput, Prisma.TeacherProfileUncheckedCreateWithoutHeadOfDepartmentInput>
+  where?: Prisma.TeacherProfileWhereInput
+}
+
+export type TeacherProfileUpdateToOneWithWhereWithoutHeadOfDepartmentInput = {
+  where?: Prisma.TeacherProfileWhereInput
+  data: Prisma.XOR<Prisma.TeacherProfileUpdateWithoutHeadOfDepartmentInput, Prisma.TeacherProfileUncheckedUpdateWithoutHeadOfDepartmentInput>
+}
+
+export type TeacherProfileUpdateWithoutHeadOfDepartmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  designation?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  qualification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProfileStatusFieldUpdateOperationsInput | $Enums.ProfileStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  courseOfferings?: Prisma.CourseOfferingUpdateManyWithoutTeacherNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutTeacherProfileNestedInput
+  department?: Prisma.DepartmentUpdateOneRequiredWithoutTeachersNestedInput
+}
+
+export type TeacherProfileUncheckedUpdateWithoutHeadOfDepartmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  designation?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  qualification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProfileStatusFieldUpdateOperationsInput | $Enums.ProfileStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  courseOfferings?: Prisma.CourseOfferingUncheckedUpdateManyWithoutTeacherNestedInput
 }
 
 export type TeacherProfileUpsertWithWhereUniqueWithoutDepartmentInput = {
@@ -809,9 +894,8 @@ export type TeacherProfileScalarWhereInput = {
   specialization?: Prisma.StringNullableFilter<"TeacherProfile"> | string | null
   joiningDate?: Prisma.DateTimeNullableFilter<"TeacherProfile"> | Date | string | null
   bio?: Prisma.StringNullableFilter<"TeacherProfile"> | string | null
-  status?: Prisma.EnumTeacherStatusFilter<"TeacherProfile"> | $Enums.TeacherStatus
+  status?: Prisma.EnumProfileStatusFilter<"TeacherProfile"> | $Enums.ProfileStatus
   rejectionReason?: Prisma.StringNullableFilter<"TeacherProfile"> | string | null
-  isActive?: Prisma.BoolFilter<"TeacherProfile"> | boolean
   createdAt?: Prisma.DateTimeFilter<"TeacherProfile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TeacherProfile"> | Date | string
 }
@@ -825,11 +909,11 @@ export type TeacherProfileCreateWithoutUserInput = {
   specialization?: string | null
   joiningDate?: Date | string | null
   bio?: string | null
-  status?: $Enums.TeacherStatus
+  status?: $Enums.ProfileStatus
   rejectionReason?: string | null
-  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  headOfDepartment?: Prisma.DepartmentCreateNestedOneWithoutHeadInput
   courseOfferings?: Prisma.CourseOfferingCreateNestedManyWithoutTeacherInput
   department: Prisma.DepartmentCreateNestedOneWithoutTeachersInput
 }
@@ -844,11 +928,11 @@ export type TeacherProfileUncheckedCreateWithoutUserInput = {
   specialization?: string | null
   joiningDate?: Date | string | null
   bio?: string | null
-  status?: $Enums.TeacherStatus
+  status?: $Enums.ProfileStatus
   rejectionReason?: string | null
-  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  headOfDepartment?: Prisma.DepartmentUncheckedCreateNestedOneWithoutHeadInput
   courseOfferings?: Prisma.CourseOfferingUncheckedCreateNestedManyWithoutTeacherInput
 }
 
@@ -877,11 +961,11 @@ export type TeacherProfileUpdateWithoutUserInput = {
   specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumTeacherStatusFieldUpdateOperationsInput | $Enums.TeacherStatus
+  status?: Prisma.EnumProfileStatusFieldUpdateOperationsInput | $Enums.ProfileStatus
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  headOfDepartment?: Prisma.DepartmentUpdateOneWithoutHeadNestedInput
   courseOfferings?: Prisma.CourseOfferingUpdateManyWithoutTeacherNestedInput
   department?: Prisma.DepartmentUpdateOneRequiredWithoutTeachersNestedInput
 }
@@ -896,11 +980,11 @@ export type TeacherProfileUncheckedUpdateWithoutUserInput = {
   specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumTeacherStatusFieldUpdateOperationsInput | $Enums.TeacherStatus
+  status?: Prisma.EnumProfileStatusFieldUpdateOperationsInput | $Enums.ProfileStatus
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  headOfDepartment?: Prisma.DepartmentUncheckedUpdateOneWithoutHeadNestedInput
   courseOfferings?: Prisma.CourseOfferingUncheckedUpdateManyWithoutTeacherNestedInput
 }
 
@@ -914,9 +998,8 @@ export type TeacherProfileCreateManyDepartmentInput = {
   specialization?: string | null
   joiningDate?: Date | string | null
   bio?: string | null
-  status?: $Enums.TeacherStatus
+  status?: $Enums.ProfileStatus
   rejectionReason?: string | null
-  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -930,11 +1013,11 @@ export type TeacherProfileUpdateWithoutDepartmentInput = {
   specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumTeacherStatusFieldUpdateOperationsInput | $Enums.TeacherStatus
+  status?: Prisma.EnumProfileStatusFieldUpdateOperationsInput | $Enums.ProfileStatus
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  headOfDepartment?: Prisma.DepartmentUpdateOneWithoutHeadNestedInput
   courseOfferings?: Prisma.CourseOfferingUpdateManyWithoutTeacherNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutTeacherProfileNestedInput
 }
@@ -949,11 +1032,11 @@ export type TeacherProfileUncheckedUpdateWithoutDepartmentInput = {
   specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumTeacherStatusFieldUpdateOperationsInput | $Enums.TeacherStatus
+  status?: Prisma.EnumProfileStatusFieldUpdateOperationsInput | $Enums.ProfileStatus
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  headOfDepartment?: Prisma.DepartmentUncheckedUpdateOneWithoutHeadNestedInput
   courseOfferings?: Prisma.CourseOfferingUncheckedUpdateManyWithoutTeacherNestedInput
 }
 
@@ -967,9 +1050,8 @@ export type TeacherProfileUncheckedUpdateManyWithoutDepartmentInput = {
   specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joiningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumTeacherStatusFieldUpdateOperationsInput | $Enums.TeacherStatus
+  status?: Prisma.EnumProfileStatusFieldUpdateOperationsInput | $Enums.ProfileStatus
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1018,9 +1100,9 @@ export type TeacherProfileSelect<ExtArgs extends runtime.Types.Extensions.Intern
   bio?: boolean
   status?: boolean
   rejectionReason?: boolean
-  isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  headOfDepartment?: boolean | Prisma.TeacherProfile$headOfDepartmentArgs<ExtArgs>
   courseOfferings?: boolean | Prisma.TeacherProfile$courseOfferingsArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   department?: boolean | Prisma.DepartmentDefaultArgs<ExtArgs>
@@ -1040,7 +1122,6 @@ export type TeacherProfileSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   bio?: boolean
   status?: boolean
   rejectionReason?: boolean
-  isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1060,7 +1141,6 @@ export type TeacherProfileSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   bio?: boolean
   status?: boolean
   rejectionReason?: boolean
-  isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1080,13 +1160,13 @@ export type TeacherProfileSelectScalar = {
   bio?: boolean
   status?: boolean
   rejectionReason?: boolean
-  isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type TeacherProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "departmentId" | "employeeId" | "designation" | "phone" | "qualification" | "specialization" | "joiningDate" | "bio" | "status" | "rejectionReason" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["teacherProfile"]>
+export type TeacherProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "departmentId" | "employeeId" | "designation" | "phone" | "qualification" | "specialization" | "joiningDate" | "bio" | "status" | "rejectionReason" | "createdAt" | "updatedAt", ExtArgs["result"]["teacherProfile"]>
 export type TeacherProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  headOfDepartment?: boolean | Prisma.TeacherProfile$headOfDepartmentArgs<ExtArgs>
   courseOfferings?: boolean | Prisma.TeacherProfile$courseOfferingsArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   department?: boolean | Prisma.DepartmentDefaultArgs<ExtArgs>
@@ -1104,6 +1184,7 @@ export type TeacherProfileIncludeUpdateManyAndReturn<ExtArgs extends runtime.Typ
 export type $TeacherProfilePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "TeacherProfile"
   objects: {
+    headOfDepartment: Prisma.$DepartmentPayload<ExtArgs> | null
     courseOfferings: Prisma.$CourseOfferingPayload<ExtArgs>[]
     user: Prisma.$UserPayload<ExtArgs>
     department: Prisma.$DepartmentPayload<ExtArgs>
@@ -1119,9 +1200,8 @@ export type $TeacherProfilePayload<ExtArgs extends runtime.Types.Extensions.Inte
     specialization: string | null
     joiningDate: Date | null
     bio: string | null
-    status: $Enums.TeacherStatus
+    status: $Enums.ProfileStatus
     rejectionReason: string | null
-    isActive: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["teacherProfile"]>
@@ -1518,6 +1598,7 @@ readonly fields: TeacherProfileFieldRefs;
  */
 export interface Prisma__TeacherProfileClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  headOfDepartment<T extends Prisma.TeacherProfile$headOfDepartmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TeacherProfile$headOfDepartmentArgs<ExtArgs>>): Prisma.Prisma__DepartmentClient<runtime.Types.Result.GetResult<Prisma.$DepartmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   courseOfferings<T extends Prisma.TeacherProfile$courseOfferingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TeacherProfile$courseOfferingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CourseOfferingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   department<T extends Prisma.DepartmentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DepartmentDefaultArgs<ExtArgs>>): Prisma.Prisma__DepartmentClient<runtime.Types.Result.GetResult<Prisma.$DepartmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
@@ -1560,9 +1641,8 @@ export interface TeacherProfileFieldRefs {
   readonly specialization: Prisma.FieldRef<"TeacherProfile", 'String'>
   readonly joiningDate: Prisma.FieldRef<"TeacherProfile", 'DateTime'>
   readonly bio: Prisma.FieldRef<"TeacherProfile", 'String'>
-  readonly status: Prisma.FieldRef<"TeacherProfile", 'TeacherStatus'>
+  readonly status: Prisma.FieldRef<"TeacherProfile", 'ProfileStatus'>
   readonly rejectionReason: Prisma.FieldRef<"TeacherProfile", 'String'>
-  readonly isActive: Prisma.FieldRef<"TeacherProfile", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"TeacherProfile", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"TeacherProfile", 'DateTime'>
 }
@@ -1963,6 +2043,25 @@ export type TeacherProfileDeleteManyArgs<ExtArgs extends runtime.Types.Extension
    * Limit how many TeacherProfiles to delete.
    */
   limit?: number
+}
+
+/**
+ * TeacherProfile.headOfDepartment
+ */
+export type TeacherProfile$headOfDepartmentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Department
+   */
+  select?: Prisma.DepartmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Department
+   */
+  omit?: Prisma.DepartmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DepartmentInclude<ExtArgs> | null
+  where?: Prisma.DepartmentWhereInput
 }
 
 /**

@@ -12,7 +12,6 @@
 export const Role = {
   SUPER_ADMIN: 'SUPER_ADMIN',
   ADMIN: 'ADMIN',
-  DEPARTMENT_HEAD: 'DEPARTMENT_HEAD',
   TEACHER: 'TEACHER',
   STUDENT: 'STUDENT',
   USER: 'USER'
@@ -21,22 +20,32 @@ export const Role = {
 export type Role = (typeof Role)[keyof typeof Role]
 
 
-export const TeacherStatus = {
+export const ProfileStatus = {
   PENDING: 'PENDING',
   APPROVED: 'APPROVED',
-  REJECTED: 'REJECTED'
+  REJECTED: 'REJECTED',
+  SUSPENDED: 'SUSPENDED'
 } as const
 
-export type TeacherStatus = (typeof TeacherStatus)[keyof typeof TeacherStatus]
+export type ProfileStatus = (typeof ProfileStatus)[keyof typeof ProfileStatus]
 
 
-export const StudentStatus = {
-  PENDING: 'PENDING',
-  APPROVED: 'APPROVED',
-  REJECTED: 'REJECTED'
+export const Gender = {
+  MALE: 'MALE',
+  FEMALE: 'FEMALE',
+  OTHER: 'OTHER'
 } as const
 
-export type StudentStatus = (typeof StudentStatus)[keyof typeof StudentStatus]
+export type Gender = (typeof Gender)[keyof typeof Gender]
+
+
+export const SemesterTerm = {
+  SPRING: 'SPRING',
+  SUMMER: 'SUMMER',
+  FALL: 'FALL'
+} as const
+
+export type SemesterTerm = (typeof SemesterTerm)[keyof typeof SemesterTerm]
 
 
 export const EnrollmentStatus = {
@@ -67,6 +76,31 @@ export const PaymentGateway = {
 export type PaymentGateway = (typeof PaymentGateway)[keyof typeof PaymentGateway]
 
 
+export const PaymentAttemptStatus = {
+  CREATED: 'CREATED',
+  CREATE_AMBIGUOUS: 'CREATE_AMBIGUOUS',
+  ACTIVE: 'ACTIVE',
+  EXECUTE_AMBIGUOUS: 'EXECUTE_AMBIGUOUS',
+  SETTLED: 'SETTLED',
+  FAILED: 'FAILED',
+  CANCELLED: 'CANCELLED',
+  ABANDONED: 'ABANDONED'
+} as const
+
+export type PaymentAttemptStatus = (typeof PaymentAttemptStatus)[keyof typeof PaymentAttemptStatus]
+
+
+export const PaymentAttemptResolution = {
+  CREATE: 'CREATE',
+  CALLBACK: 'CALLBACK',
+  EXECUTE: 'EXECUTE',
+  QUERY: 'QUERY',
+  MANUAL: 'MANUAL'
+} as const
+
+export type PaymentAttemptResolution = (typeof PaymentAttemptResolution)[keyof typeof PaymentAttemptResolution]
+
+
 export const DayOfWeek = {
   SATURDAY: 'SATURDAY',
   SUNDAY: 'SUNDAY',
@@ -78,19 +112,3 @@ export const DayOfWeek = {
 } as const
 
 export type DayOfWeek = (typeof DayOfWeek)[keyof typeof DayOfWeek]
-
-
-export const Grade = {
-  A_PLUS: 'A_PLUS',
-  A: 'A',
-  A_MINUS: 'A_MINUS',
-  B_PLUS: 'B_PLUS',
-  B: 'B',
-  B_MINUS: 'B_MINUS',
-  C_PLUS: 'C_PLUS',
-  C: 'C',
-  D: 'D',
-  F: 'F'
-} as const
-
-export type Grade = (typeof Grade)[keyof typeof Grade]

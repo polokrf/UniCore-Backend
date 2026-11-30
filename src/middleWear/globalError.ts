@@ -33,6 +33,10 @@ const resolve = (err: any): { status: number; message: string } => {
     return { status: 400, message: 'invalid request data' };
   }
 
+  if (err?.name === 'MulterError') {
+    return { status: 400, message: 'invalid file upload' };
+  }
+
   if (
     ['TokenExpiredError', 'JsonWebTokenError', 'NotBeforeError'].includes(
       err?.name,
@@ -63,13 +67,21 @@ export const globalError = (
   next: NextFunction,
 ) => {
   const { status, message } = resolve(err);
-  if (status === 500) console.error(err);
+  const production = config.mode === 'production';
+
+  if (status === 500) {
+    // Log structured diagnostics only: never echo stacks or secrets to the client.
+    console.error('unhandled error', {
+      errorName: err instanceof Error ? err.name : 'UnknownError',
+      errorMessage:
+        err instanceof Error ? String(err.message).slice(0, 200) : 'unknown',
+    });
+  }
+
   res.status(status).json({
     success: false,
     statusCode: status,
-    name: err?.name,
+    ...(production ? {} : { name: err?.name }),
     message,
-    // stack traces only outside production
-    ...(config.mode === 'production' ? {} : { error: err?.stack }),
   });
 };

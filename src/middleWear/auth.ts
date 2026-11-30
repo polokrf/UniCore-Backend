@@ -24,31 +24,39 @@ declare global {
 
 const auth = (...role: Role[]) => {
   return catchAsync(async (req: Request, res: Response, next: NextFunction) => {
-    const token = req.cookies.accessToken
-      ? req.cookies.accessToken
-      : req.headers.authorization?.startsWith('Bearer')
-        ? req.headers.authorization.split(' ')[1]
-        : req.headers.authorization;
+    const authHeader = req.headers.authorization;
+    const cookieToken = req.cookies?.accessToken;
+    const token =
+      cookieToken ||
+      (authHeader?.startsWith('Bearer ')
+        ? authHeader.slice('Bearer '.length).trim()
+        : authHeader);
 
     if (!token) {
       throw new AppError(401, 'forbidden access');
     }
 
-    const verifyToken: JwtPayload = jwtToken.verifyToken(
-      token,
-      config.access_secret,
-    );
+    const verified = jwtToken.verifyToken(token, config.access_secret);
+    if (!verified.success) {
+      throw new AppError(401, 'forbidden access');
+    }
 
-    if (!verifyToken.success) {
+    const claims = verified.data as JwtPayload | undefined;
+    // userId is immutable: never resolve the account by mutable token claims.
+    if (!claims || typeof claims !== 'object' || typeof claims.userId !== 'string') {
+      throw new AppError(401, 'forbidden access');
+    }
+
+    if (await jwtToken.isTokenRevoked(token)) {
       throw new AppError(401, 'forbidden access');
     }
 
     const user = await prisma.user.findUnique({
       where: {
-        email: verifyToken.data?.email,
+        id: claims.userId,
       },
     });
-    // a valid token for a user that no longer exists is unauthenticated, not 'not found'
+    // A valid token for a user that no longer exists is unauthenticated.
     if (!user) {
       throw new AppError(401, 'forbidden access');
     }
@@ -66,10 +74,10 @@ const auth = (...role: Role[]) => {
     }
 
     req.user = {
-      userId: verifyToken.data?.userId,
-      name: verifyToken.data?.name,
-      email: verifyToken.data?.email,
-      role: verifyToken.data?.role,
+      userId: user.id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
     };
 
     next();

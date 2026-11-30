@@ -16,24 +16,23 @@ export interface IChatCourse {
   capacity: number | null;
 
   semester: {
-    name: string;
+    term: string;
     startDate: Date;
     endDate: Date;
     year: number;
   };
 
   teacher: {
-    specialization: string;
-    qualification: string;
-    phone: string;
+    specialization: string | null;
+    qualification: string | null;
     bio: string | null;
     user: {
-      firstName: string;
+      name: string;
     };
   } | null;
 
   course: {
-    code:number,
+    code: string;
     title: string;
     description: string | null;
     department: {
