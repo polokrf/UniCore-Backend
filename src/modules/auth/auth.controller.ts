@@ -7,12 +7,11 @@ import { jwtToken } from "../../utils/jwt";
 
 const authCookieOptions = (maxAgeMs?: number): CookieOptions => ({
   httpOnly: true,
-  secure: config.mode !== "development",
-  sameSite: "lax",
-  path: "/",
+  secure: config.mode === 'production',
+  sameSite: config.mode === 'production' ? 'none' : 'lax',
+  path: '/',
   ...(maxAgeMs === undefined ? {} : { maxAge: maxAgeMs }),
 });
-
 const setAuthCookies = (
   res: Response,
   accessToken: string,
