@@ -4,6 +4,7 @@ import { RequestUser } from '../../middleWear/auth';
 import { IResult, IResultUpdate } from './result.interface';
 import { AppError } from '../../utils/AppError';
 import { withEnrollmentCheckoutLock } from '../payment/payment.service';
+import { withGrade } from './result.grade';
 
 // Publishing is only legal for a paid enrollment whose student is still
 // approved and active. Re-read everything inside the caller's transaction and
@@ -68,13 +69,15 @@ const createResult = async (payload: IResult) => {
         await assertPublishable(tx, enrollmentId);
       }
 
-      return tx.result.create({
-        data: {
-          enrollmentId,
-          marks,
-          ...(published !== undefined && { published }),
-        },
-      });
+      return withGrade(
+        await tx.result.create({
+          data: {
+            enrollmentId,
+            marks,
+            ...(published !== undefined && { published }),
+          },
+        }),
+      );
     });
 
   return published === true
@@ -109,7 +112,7 @@ const getResult = async (userId: string) => {
     },
   });
 
-  return results;
+  return results.map(withGrade);
 };
 
 const getSingleResult = async (id: string, user: RequestUser) => {
@@ -140,7 +143,7 @@ const getSingleResult = async (id: string, user: RequestUser) => {
     },
   });
 
-  return result;
+  return withGrade(result);
 };
 
 // admin: correct marks, or publish / unpublish. An unpublished result
@@ -159,13 +162,15 @@ const updateResult = async (id: string, payload: IResultUpdate) => {
         await assertPublishable(tx, current.enrollmentId);
       }
 
-      return tx.result.update({
-        where: { id },
-        data: {
-          ...(marks !== undefined && { marks }),
-          ...(published !== undefined && { published }),
-        },
-      });
+      return withGrade(
+        await tx.result.update({
+          where: { id },
+          data: {
+            ...(marks !== undefined && { marks }),
+            ...(published !== undefined && { published }),
+          },
+        }),
+      );
     });
 
   return published === true

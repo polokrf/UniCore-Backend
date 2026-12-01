@@ -17,8 +17,9 @@ router.post(
   teacherController.createTeacherProfile
 );
 
-router.get('/',auth(),teacherController.getAllTeacherProfile);
-router.get('/:id',auth(),teacherController.getSingleTeacherProfile);
+// Public directory reads; writes and applications stay authenticated.
+router.get('/', teacherController.getAllTeacherProfile);
+router.get('/:id', teacherController.getSingleTeacherProfile);
 
 router.patch(
   '/update-won-profile',

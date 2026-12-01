@@ -1150,8 +1150,16 @@ const checkoutPayment = async (id: string, user: RequestUser) => {
   }
 
   // Return only safe, necessary identifiers; never expose the raw gateway body.
+  // `bkashURL` is the gateway-hosted checkout page the browser must be sent to.
+  const rawBkashURL = (result as Record<string, unknown>).bkashURL;
+  const bkashURL =
+    typeof rawBkashURL === 'string' && /^https:\/\//i.test(rawBkashURL)
+      ? rawBkashURL
+      : null;
+
   return {
     paymentID: bkashPaymentId,
+    bkashURL,
     merchantInvoiceNumber,
   };
   });

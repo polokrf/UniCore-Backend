@@ -25,6 +25,17 @@ const getAllTeacher = catchAsync(async (req, res) => {
   });
 });
 
+const getSingleTeacher = catchAsync(async (req, res) => {
+  const result = await adminService.getSingleTeacher(req.params.id as string);
+
+  response(res, {
+    status: 200,
+    success: true,
+    message: 'Teacher retrieved successfully',
+    data: result,
+  });
+});
+
 const getAllStudent = catchAsync(async (req, res) => {
   const result = await adminService.getAllStudent(req.query);
 
@@ -54,6 +65,17 @@ const getAllResult = catchAsync(async (req, res) => {
     status: 200,
     success: true,
     message: 'Results retrieved successfully',
+    data: result,
+  });
+});
+
+const getDashboardStats = catchAsync(async (_req, res) => {
+  const result = await adminService.getDashboardStats();
+
+  response(res, {
+    status: 200,
+    success: true,
+    message: 'Dashboard stats retrieved successfully',
     data: result,
   });
 });
@@ -107,9 +129,11 @@ const reconcilePaymentAttempt = catchAsync(async (req, res) => {
 export const adminController = {
   getAllUsers,
   getAllTeacher,
+  getSingleTeacher,
   getAllStudent,
   getAllEnrolment,
   getAllResult,
+  getDashboardStats,
   updateTeacherStatus,
   updateStudentStatus,
   reconcilePaymentAttempt,

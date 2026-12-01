@@ -32,6 +32,12 @@ router.get(
 );
 
 router.get(
+  '/teachers/:id',
+  auth(Role.ADMIN, Role.SUPER_ADMIN),
+  adminController.getSingleTeacher,
+);
+
+router.get(
   '/students',
   auth(Role.ADMIN, Role.SUPER_ADMIN),
   zodValid(adminStudentsQuerySchema, 'query'),
@@ -50,6 +56,12 @@ router.get(
   auth(Role.ADMIN, Role.SUPER_ADMIN),
   zodValid(adminResultsQuerySchema, 'query'),
   adminController.getAllResult,
+);
+
+router.get(
+  '/stats',
+  auth(Role.ADMIN, Role.SUPER_ADMIN),
+  adminController.getDashboardStats,
 );
 
 router.patch(

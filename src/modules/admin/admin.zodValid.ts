@@ -1,13 +1,13 @@
 import z from 'zod';
 
 export const updateTeacherStatusSchema = z.object({
-  status: z.enum(['APPROVED', 'REJECTED']),
+  status: z.enum(['APPROVED', 'REJECTED', 'SUSPENDED']),
 });
 
-// Student applications have the same two admin decisions, but keep a separate
+// Student applications have the same admin decisions, but keep a separate
 // schema so the student route cannot silently break if teacher rules change.
 export const updateStudentStatusSchema = z.object({
-  status: z.enum(['APPROVED', 'REJECTED']),
+  status: z.enum(['APPROVED', 'REJECTED', 'SUSPENDED']),
 });
 
 export const reconcilePaymentAttemptSchema = z.object({

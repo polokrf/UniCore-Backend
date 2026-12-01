@@ -15,8 +15,9 @@ router.post(
   departmentController.createDepartment,
 );
 
-router.get('/', auth(), departmentController.getAllDepartment)
-router.get('/:id', auth(), departmentController.getSingleDepartment)
+// Public, read-only: the marketing site lists departments before login.
+router.get('/', departmentController.getAllDepartment)
+router.get('/:id', departmentController.getSingleDepartment)
 router.patch('/update', auth(Role.ADMIN, Role.SUPER_ADMIN), zodValid(updateDepartment), departmentController.updateDepartment);
 
 router.delete('/:id', auth(Role.ADMIN, Role.SUPER_ADMIN),departmentController.deleteDepartment);

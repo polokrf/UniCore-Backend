@@ -15,7 +15,7 @@ const checkoutPayment = catchAsync(async (req: Request, res: Response) => {
   response(res, {
     status: 201,
     success: true,
-    message: 'result success',
+    message: 'checkout started successfully',
     data: paymentInit,
   });
 });

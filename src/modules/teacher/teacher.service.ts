@@ -80,6 +80,17 @@ const getAllTeacherProfile = async () => {
       status: 'APPROVED',
       user: { isActive: true },
     },
+    // Public directory: only fields safe to show outside the dashboard.
+    select: {
+      id: true,
+      userId: true,
+      designation: true,
+      specialization: true,
+      qualification: true,
+      bio: true,
+      department: { select: { id: true, name: true, code: true } },
+      user: { select: { name: true, image: true } },
+    },
   });
 
   return result;

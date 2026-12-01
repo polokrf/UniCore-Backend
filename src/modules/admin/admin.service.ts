@@ -11,6 +11,7 @@ import {
 import crypto from 'crypto';
 import { AppError } from '../../utils/AppError';
 import { paymentService } from '../payment/payment.service';
+import { withGrade } from '../result/result.grade';
 
 const getAllUsers = async (query: IUser) => {
   const {
@@ -188,6 +189,24 @@ const getAllTeacher = async (query: ITeacher) => {
       totalPage: Math.ceil(total / limitNumber),
     },
   };
+};
+
+// Admin review view. The public teacher endpoint only exposes APPROVED
+// profiles, so pending/rejected applications need their own scoped read.
+const getSingleTeacher = async (id: string) => {
+  const teacher = await prisma.teacherProfile.findUniqueOrThrow({
+    where: { id },
+    include: {
+      user: {
+        omit: {
+          password: true,
+        },
+      },
+      department: true,
+    },
+  });
+
+  return teacher;
 };
 
 const getAllStudent = async (query: IStudent) => {
@@ -553,7 +572,7 @@ const getAllResult = async (query: IResult) => {
   ]);
 
   return {
-    data: results,
+    data: results.map(withGrade),
     meta: {
       page: pageNumber,
       limit: limitNumber,
@@ -602,6 +621,13 @@ const updateTeacherStatus = async (id: string, status:ProfileStatus) => {
             role: 'TEACHER',
           },
         });
+      } else {
+        // Revoking an approved teacher must also remove the elevated role;
+        // auth() reads User.role on every request.
+        await tx.user.updateMany({
+          where: { id: teacher.userId, role: 'TEACHER' },
+          data: { role: 'USER' },
+        });
       }
 
       return updatedTeacher;
@@ -649,12 +675,100 @@ const updateStudentStatus = async (id: string, status:ProfileStatus) => {
           role: 'STUDENT',
         },
       });
+    } else {
+      await tx.user.updateMany({
+        where: { id: student.userId, role: 'STUDENT' },
+        data: { role: 'USER' },
+      });
     }
 
     return updatedStudent;
   });
 
   return result;
+};
+
+const getDashboardStats = async () => {
+  const [
+    students,
+    faculty,
+    admins,
+    applicants,
+    pendingTeachers,
+    pendingStudents,
+    confirmed,
+    pending,
+    cancelled,
+    results,
+    recent,
+    revenueTotals,
+    revenueByCourse,
+  ] = await Promise.all([
+    prisma.user.count({ where: { role: Role.STUDENT } }),
+    prisma.user.count({ where: { role: Role.TEACHER } }),
+    prisma.user.count({ where: { role: Role.ADMIN } }),
+    prisma.user.count({ where: { role: Role.USER } }),
+    prisma.teacherProfile.count({ where: { status: 'PENDING' } }),
+    prisma.studentProfile.count({ where: { status: 'PENDING' } }),
+    prisma.enrollment.count({ where: { status: 'CONFIRMED' } }),
+    prisma.enrollment.count({ where: { status: 'PENDING' } }),
+    prisma.enrollment.count({ where: { status: 'CANCELLED' } }),
+    prisma.result.count(),
+    prisma.enrollment.findMany({
+      orderBy: { createdAt: 'desc' },
+      take: 8,
+      include: {
+        student: {
+          include: {
+            user: { omit: { password: true } },
+            department: true,
+          },
+        },
+        courseOffering: {
+          include: {
+            course: true,
+            semester: true,
+            teacher: {
+              include: {
+                user: { omit: { password: true } },
+              },
+            },
+          },
+        },
+        payment: { omit: { gatewayResponse: true } },
+        result: true,
+      },
+    }),
+    prisma.$queryRaw<{ total: Prisma.Decimal | null }[]>`
+      SELECT COALESCE(SUM(co.fee), 0) AS total
+      FROM enrollments e
+      JOIN course_offerings co ON co.id = e."courseOfferingId"
+      WHERE e.status = 'CONFIRMED'
+    `,
+    prisma.$queryRaw<{ course: string; revenue: Prisma.Decimal | null }[]>`
+      SELECT c.code AS course, COALESCE(SUM(co.fee), 0) AS revenue
+      FROM enrollments e
+      JOIN course_offerings co ON co.id = e."courseOfferingId"
+      JOIN courses c ON c.id = co."courseId"
+      WHERE e.status = 'CONFIRMED'
+      GROUP BY c.code
+      ORDER BY revenue DESC
+      LIMIT 6
+    `,
+  ]);
+
+  return {
+    users: { students, faculty, admins, applicants },
+    pending: { teachers: pendingTeachers, students: pendingStudents },
+    enrollments: { confirmed, pending, cancelled },
+    results,
+    revenue: Number(revenueTotals[0]?.total ?? 0),
+    revenueByCourse: revenueByCourse.map(row => ({
+      course: row.course,
+      revenue: Number(row.revenue ?? 0),
+    })),
+    recent,
+  };
 };
 
 const reconcilePaymentAttempt = async (payload: {
@@ -667,7 +781,9 @@ export const adminService = {
   getAllUsers,
   getAllStudent,
   getAllTeacher,
+  getSingleTeacher,
   getAllResult,
+  getDashboardStats,
   updateTeacherStatus,
   updateStudentStatus,
   reconcilePaymentAttempt,

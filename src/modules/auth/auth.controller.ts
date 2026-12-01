@@ -106,6 +106,21 @@ const logOut = catchAsync(async (req:Request, res:Response, next:NextFunction) =
 })
 
 
+const refresh = catchAsync(async (req: Request, res: Response) => {
+  const { accessToken, refreshToken } = await authService.refreshSession(
+    req.cookies?.refreshToken,
+  );
+
+  setAuthCookies(res, accessToken, refreshToken);
+
+  response(res, {
+    status: 200,
+    success: true,
+    message: 'session refreshed',
+    data: null,
+  });
+});
+
 const myProfile = catchAsync(async (req: Request, res: Response, next: NextFunction) => {
   const userId = req.user?.userId
   const profile = await authService.myProfile(userId as string)
@@ -124,6 +139,7 @@ export const authController = {
   userRegister,
   userLogin,
   logOut,
+  refresh,
   myProfile,
   registerEmailVerify,
   reSendOtp

@@ -290,6 +290,38 @@ const userLogin = async (payload: ILogin) => {
   return issueAuthTokens(user);
 };
 
+// Exchange a valid refresh token for a fresh pair. The old refresh token is
+// revoked (rotation), so a stolen token can only be used once.
+const refreshSession = async (refreshToken: string | undefined) => {
+  if (!refreshToken) {
+    throw new AppError(401, 'forbidden access');
+  }
+
+  const verified = jwtToken.verifyToken(refreshToken, config.refresh_secret);
+  if (!verified.success) {
+    throw new AppError(401, 'forbidden access');
+  }
+
+  const claims = verified.data as JwtPayload | undefined;
+  if (!claims || typeof claims.userId !== 'string') {
+    throw new AppError(401, 'forbidden access');
+  }
+
+  if (await jwtToken.isTokenRevoked(refreshToken)) {
+    throw new AppError(401, 'forbidden access');
+  }
+
+  const user = await prisma.user.findUnique({
+    where: { id: claims.userId },
+  });
+  if (!user || !user.isActive || !user.isEmailVerified) {
+    throw new AppError(401, 'forbidden access');
+  }
+
+  await jwtToken.revokeToken(refreshToken);
+  return issueAuthTokens(user);
+};
+
 const myProfile = async (userId: string) => {
   const profile = await prisma.user.findUnique({
     where: {
@@ -331,5 +363,6 @@ export const authService = {
   reSendOtp,
   registerEmailVerify,
   userLogin,
+  refreshSession,
   myProfile,
 };
